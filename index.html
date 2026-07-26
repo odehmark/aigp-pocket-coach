@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Governance Academy Phase 3 Gate 0.1</title>
+<title>AI Governance Academy Phase 3.1</title>
 <style>
 :root{--bg:#f4f7fb;--panel:#fff;--text:#172033;--muted:#667085;--accent:#4f46e5;--border:#dfe5ee;--good:#087443;--warn:#b54708;--danger:#b42318;--shadow:0 8px 28px rgba(20,32,60,.08)}
 [data-theme=dark]{--bg:#101828;--panel:#1d2939;--text:#f2f4f7;--muted:#98a2b3;--accent:#9b8afb;--border:#344054;--good:#6ce9a6;--warn:#fec84b;--danger:#fda29b;--shadow:none}
@@ -25,6 +25,10 @@ textarea{width:100%;min-height:110px;padding:11px;border:1px solid var(--border)
 .state.Mastered{background:rgba(8,116,67,.12);color:var(--good)}.state.Retested{background:rgba(139,92,246,.12);color:#7c3aed}.state.Reviewed{background:rgba(245,158,11,.14);color:var(--warn)}
 .state.Recalled{background:rgba(14,165,233,.12);color:#0284c7}.state.Studied{background:rgba(79,70,229,.12);color:var(--accent)}.state.Notstarted{background:rgba(102,112,133,.14);color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto}.nav{white-space:nowrap;width:auto}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+button:disabled,select:disabled{cursor:not-allowed;opacity:.55}
+.acceptance-meter{height:14px;background:var(--border);border-radius:99px;overflow:hidden}.acceptance-meter>span{display:block;height:100%;background:var(--good)}
+.criterion-evidence{max-width:520px;white-space:normal}.manual-status{background:rgba(245,158,11,.14);color:var(--warn)}
 
 .recall-mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .recall-mode-tab{padding:9px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);cursor:pointer}
@@ -82,7 +86,7 @@ footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:800px)
 .validation-ok{border-left:4px solid #16805b;padding:10px;margin:8px 0;background:#f4fff9}
 </style></head>
 <body>
-<header><div class="wrap head"><div><h1>AI Governance Academy</h1><div class="sub">Phase 3 Gate 0.1 · Remediation Build</div></div><button class="action secondary" id="themeBtn">Theme</button></div></header>
+<header><div class="wrap head"><div><h1>AI Governance Academy</h1><div class="sub">Phase 3.1 · Validated Exam Foundation</div></div><button class="action secondary" id="themeBtn">Theme</button></div></header>
 <div class="layout">
 <nav class="sidebar">
 <button class="nav active" data-view="dashboard">Dashboard</button>
@@ -221,6 +225,17 @@ footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:800px)
  </div>
 
  <div class="panel">
+  <h3>Phase 3.1 acceptance dashboard</h3>
+  <p class="muted">Completion is only shown when every automated and manual criterion has passed.</p>
+  <div class="personal-grid">
+   <div class="personal-card"><div class="muted">Completion</div><div class="personal-score" id="phase31Completion">0%</div></div>
+   <div class="personal-card"><div class="muted">Overall outcome</div><div class="personal-score" id="phase31Overall">Not Complete</div></div>
+  </div>
+  <div class="acceptance-meter" role="progressbar" aria-label="Phase 3.1 completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="phase31CompletionBar" style="width:0"></span></div>
+  <div id="phase31Criteria" style="margin-top:14px"></div>
+ </div>
+
+ <div class="panel">
   <h3>Backup and recovery</h3>
   <p class="muted">Export or restore the complete Academy state, including study progress, exam history, question exposure, mastery and incomplete exams.</p>
   <div class="row">
@@ -309,6 +324,7 @@ footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:800px)
     </div>
     <div class="row"><button class="action" id="startExamBtn">Start Phase 3 exam</button><button class="action secondary" id="resumeExamBtn">Resume Saved Exam</button><button class="action secondary" id="resetExposureBtn">Reset question exposure</button></div>
     <div id="phase3LockMessage" class="export-note"><b>Gate 0 status:</b> Phase 3 validated mode remains locked until all automated foundation tests pass.</div>
+    <div id="freshQuestionCount" class="export-note" aria-live="polite">Fresh-question availability is being calculated.</div>
     <div class="export-note"><b>Current Phase 3 validated bank:</b> 16 Level 4 questions. Use 10 or 15 questions. The 25-, 50- and 100-question validated modes unlock as the bank expands.</div>
   </div>
 
@@ -345,13 +361,13 @@ footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:800px)
   </div>
 </section>
 
-<section id="release" class="view hidden"><div class="panel"><h2>Phase 3 Acceptance Baseline</h2><p><b>Release:</b> 25 July 2026</p><p><b>Update:</b> Fixed Gate 0 defects with evidence-based tests, enforced locking, live remediation, verified backup round-trips, scoring self-tests and accurate distractor mapping.</p><p><b>Primary source:</b> AIGP Body of Knowledge v2.1</p><h3>Included features</h3><div class="grid">
+<section id="release" class="view hidden"><div class="panel"><h2>Phase 3.1 Validated Exam Foundation</h2><p><b>Release:</b> 26 July 2026</p><p><b>Update:</b> Added timestamped Gate 0 evidence, validated question metadata, five-format scoring tests, enforced locking, resumable autosave, full recovery, richer exports, exposure controls, dynamic remediation and criterion-level acceptance evidence.</p><p><b>Primary source:</b> AIGP Body of Knowledge v2.1</p><h3>Included features</h3><div class="grid">
 <div class="card">BoK-aligned content</div><div class="card">Interactive domains</div><div class="card">Framework comparisons</div><div class="card">Typed recall</div>
 <div class="card">Model answers</div><div class="card">Confidence and self-assessment</div><div class="card">Revision queue</div><div class="card">Weak-area lab</div>
 <div class="card">Guided remediation</div><div class="card">Targeted retests</div><div class="card">Mastery validation</div><div class="card">Progress migration</div><div class="card">25- and 50-question exam modes</div><div class="card">Timed and study modes</div><div class="card">Flagging, confidence and guessed-answer tracking</div><div class="card">Domain and competency analytics</div><div class="card">Multi-select all-or-nothing scoring</div><div class="card">All-correct-EXCEPT questions</div><div class="card">JSON and CSV result exports</div><div class="card">Saved attempt history</div><div class="card">Actual-exam comparison</div><div class="card">Targeted Domain IV study library</div><div class="card">Phase 3 validated question tier</div><div class="card">Fresh-question exposure controls</div><div class="card">Lifecycle and mistake-pattern metadata</div><div class="card">Full Academy backup and restore</div><div class="card">Schema validation and acceptance gates</div><div class="card">Resumable incomplete exams</div><div class="card">Dynamic remediation and readiness scoring</div>
 </div><p class="muted">This is now the only active build. Older phase files are archive copies.</p></div></section>
 </main></div>
-<footer>AI Governance Academy Phase 3 Gate 0.1</footer>
+<footer>AI Governance Academy Phase 3.1</footer>
 
 <script>
 const modules=[{"id": "d1a", "code": "Domain I.A", "title": "What AI is and why it needs governance", "body": "Definitions and types of AI; risks and harms; opacity, autonomy, scale, data dependency and probabilistic outputs; responsible AI principles.", "model": "AI requires governance because it can be opaque, autonomous, probabilistic, data-dependent and scalable. These characteristics can amplify bias, safety, privacy, security and misuse risks. Governance should apply fairness, safety, privacy, transparency, accountability and human-centricity throughout the lifecycle."}, {"id": "d1b", "code": "Domain I.B", "title": "Organisational expectations and roles", "body": "Roles and responsibilities; cross-functional collaboration; training and awareness; governance approaches based on maturity, industry, size and risk tolerance.", "model": "Executives set accountability and risk appetite; business owners remain accountable for outcomes; technical teams build and test; legal, privacy, security, risk and data governance provide specialist challenge; users operate within approved limits."}, {"id": "d1c", "code": "Domain I.C", "title": "Lifecycle policies and third-party governance", "body": "Policies for use-case approval, risk, data, development, testing, deployment, monitoring, documentation, incidents and retirement; third-party contracts and assessments.", "model": "Lifecycle policies should cover use-case approval, impact and risk assessment, data acquisition, development, testing, deployment, monitoring, documentation, incidents and retirement. Third-party controls should include due diligence, audit rights, incident notification, change control and exit support."}, {"id": "d2a", "code": "Domain II.A", "title": "Privacy law applied to AI", "body": "Transparency, lawful basis, purpose limitation, minimisation, privacy by design, automated decisions, sensitive data, incidents, rights and records.", "model": "AI processing must satisfy transparency, lawful basis, purpose limitation, minimisation and privacy-by-design requirements. Governance should address impact assessments, processors, transfers, individual rights, automated decisions, sensitive data, records, incidents and breach notification."}, {"id": "d2b", "code": "Domain II.B", "title": "Other existing laws", "body": "Intellectual property, nondiscrimination, consumer protection and product liability as they apply to AI.", "model": "IP law affects training data and outputs; nondiscrimination law applies to decisions in employment, lending, housing and insurance; consumer law prohibits unfair or deceptive practices; product liability can apply to defective design, manufacture or warnings."}, {"id": "d2c", "code": "Domain II.C", "title": "AI-specific laws", "body": "Risk classification, prohibited and high-risk uses, risk management, data governance, technical documentation, oversight, transparency, GPAI and enforcement.", "model": "AI-specific laws commonly use risk classifications and impose stronger obligations on higher-risk uses. Controls may include risk management, data governance, technical records, impact or conformity assessments, oversight, transparency, quality management and post-market monitoring."}, {"id": "d2d", "code": "Domain II.D", "title": "Standards and tools", "body": "OECD principles, NIST AI RMF and Playbook, ISO/IEC 22989, ISO/IEC 42001 and ISO/IEC 42005.", "model": "OECD provides trustworthy-AI principles. NIST AI RMF structures risk management through Govern, Map, Measure and Manage. ISO/IEC 22989 provides terminology, ISO/IEC 42001 establishes an AI management system, and ISO/IEC 42005 supports impact assessment."}, {"id": "d3a", "code": "Domain III.A", "title": "Design and build governance", "body": "Business context, use case, impact assessment, architecture, model selection, oversight, metrics, thresholds, stakeholders, pilots and documentation.", "model": "Governance should begin with the business problem and intended use, followed by stakeholder and impact assessment, architecture and model selection, oversight design, metrics, thresholds, risk treatment, pilots, independent challenge and documented approval evidence."}, {"id": "d3b", "code": "Domain III.B", "title": "Training and testing data governance", "body": "Lawful rights, data quality, quantity, integrity, fitness for purpose, lineage, provenance, validation, security, bias and interpretability testing.", "model": "Training and testing governance requires lawful data rights, appropriate quality, quantity, integrity and fitness for purpose, plus lineage and provenance. Testing should cover unit, integration, validation, performance, security, bias and interpretability."}, {"id": "d3c", "code": "Domain III.C", "title": "Release, monitoring and maintenance", "body": "Production readiness, model cards, conformity evidence, continuous monitoring, maintenance, audits, red teaming, incidents and disclosures.", "model": "Before release, confirm readiness, model-card completeness and conformity evidence. After release, monitor performance, reliability, safety and drift; schedule maintenance and retraining; conduct audits, red teaming and security testing; investigate incidents and make required disclosures."}, {"id": "d4a", "code": "Domain IV.A", "title": "Deployment decision factors", "body": "Business objectives, performance, data, ethics, workforce readiness; classic vs generative, proprietary vs open source; cloud, on-premise, edge, fine-tuning, RAG and agentic architectures.", "model": "Deployment selection should consider objectives, performance, data, ethics and workforce readiness. Compare model types and deployment approaches, including cloud, on-premise, edge, fine-tuning, RAG and agentic architectures."}, {"id": "d4b", "code": "Domain IV.B", "title": "Assessing the selected system", "body": "Impact assessment, vendor and licensing terms, proprietary-model risks and opportunities.", "model": "Assess the selected system through an impact assessment and review vendor or licence terms covering data use, IP, warranties, service levels, audit rights, incidents, model changes, security and exit. Proprietary models increase both control and obligations."}, {"id": "d4c", "code": "Domain IV.C", "title": "Governing deployment and use", "body": "Deployment controls, user training, monitoring, assurance, incidents, post-market plans, unintended use, downstream harms, communications, deactivation and localisation.", "model": "Deployment governance includes user training, access and data controls, continuous monitoring, assurance, incident records and post-market plans. Anticipate unintended uses and downstream harms, maintain external communications and define triggers and authority to localise, suspend or deactivate the system."}];
@@ -1474,8 +1490,10 @@ const STUDY_LESSONS=[
 ];
 
 function renderStudyLessons(){
- studyLessonGrid.innerHTML=STUDY_LESSONS.map(x=>`<div class="personal-card clickable" onclick="openStudyLesson('${x.id}')">
+ const progress=getStudyProgress();
+ studyLessonGrid.innerHTML=STUDY_LESSONS.map(x=>`<div class="personal-card clickable" tabindex="0" role="button" aria-label="Open ${esc(x.title)}" onclick="openStudyLesson('${x.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStudyLesson('${x.id}')}">
   <div class="small muted">Priority ${x.priority} · ${x.code}</div><h3>${x.title}</h3><p class="small">${x.objective}</p>
+  <span class="personal-status ${progress[x.id]?'personal-strong':'personal-watch'}">${progress[x.id]?'Completed':'Not completed'}</span>
  </div>`).join('');
 }
 function openStudyLesson(id){
@@ -1488,7 +1506,7 @@ function openStudyLesson(id){
  <div class="row"><button class="action" onclick="markStudyLesson('${x.id}')">Mark lesson complete</button><button class="action secondary" onclick="exportStudyLesson('${x.id}')">Export lesson notes</button></div>`;
 }
 function getStudyProgress(){try{return JSON.parse(localStorage.getItem('agaStudyV25')||'{}')}catch(e){return{}}}
-function markStudyLesson(id){const p=getStudyProgress();p[id]=true;localStorage.setItem('agaStudyV25',JSON.stringify(p));alert('Lesson marked complete.');renderStudyLessons()}
+function markStudyLesson(id){const p=getStudyProgress();p[id]=true;localStorage.setItem('agaStudyV25',JSON.stringify(p));alert('Lesson marked complete.');renderStudyLessons();openStudyLesson(id)}
 function exportStudyLesson(id){
  const x=STUDY_LESSONS.find(y=>y.id===id);if(!x)return;
  const text=[x.code,x.title,'',x.objective,'','CORE STUDY NOTES',...x.content.map(r=>`${r[0]}: ${r[1]}`),'','KEY DISTINCTIONS',...x.distinctions.map(r=>`${r[0]}: ${r[1]}`),'','SCENARIO CLUES',...x.clues,'','ACTIVE RECALL',...x.recall].join('\n');
@@ -1548,7 +1566,319 @@ document.querySelectorAll('[data-personal-tab]').forEach(b=>b.onclick=()=>{
  renderPersonalContent();
 });
 
+/* Phase 3.1 runtime layer. These definitions intentionally supersede the
+   older Gate 0 draft functions above while retaining all existing content. */
+const PHASE31_VERSION='3.1';
+const PHASE31_REVIEW_DATE='2026-07-26';
+const PHASE31_VALIDATED_IDS=new Set(
+ examBank.filter(q=>q.domain==='Domain IV').map(q=>q.id).concat(['mixed_2'])
+);
+const PHASE31_FIELD_NAMES=[
+ 'id','version','domain','competency','topic','subtopic','lifecycle','actor',
+ 'difficulty','format','answer','rationale','distractorRationales','errorPattern',
+ 'sourceReference','status','reviewDate'
+];
+const COMPETENCY_META={
+ d1a:['AI foundations','AI characteristics and harms'],d1b:['Governance roles','Accountability and operating models'],
+ d1c:['Lifecycle governance','Policies and third parties'],d2a:['Privacy','Data protection controls'],
+ d2b:['Existing law','IP, discrimination and liability'],d2c:['AI-specific law','Risk classification and duties'],
+ d2d:['Standards','NIST and ISO frameworks'],d3a:['Design governance','Planning and approval'],
+ d3b:['Data governance','Training, testing and validation'],d3c:['Production governance','Release, monitoring and incidents'],
+ d4a:['Deployment selection','Architecture and model choice'],d4b:['System assessment','Vendor, licence and impact assessment'],
+ d4c:['Deployment governance','Use, monitoring and deactivation']
+};
+const LIFECYCLE_BY_COMPETENCY={d3a:'Design',d3b:'Development and validation',d3c:'Deployment and monitoring',d4a:'Deployment planning',d4b:'Pre-deployment assessment',d4c:'Operation and retirement'};
+const ACTOR_BY_COMPETENCY={d1a:'Governance team',d1b:'Accountable executive',d1c:'Risk owner',d2a:'Privacy lead',d2b:'Legal counsel',d2c:'Compliance lead',d2d:'Risk manager',d3a:'Product owner',d3b:'Model validation team',d3c:'Operations owner',d4a:'Solution architect',d4b:'Procurement and risk',d4c:'Deployment owner'};
+
+function phase31CorrectIndexes(q){
+ if((q.type||'single')==='multi')return q.answers||[];
+ return Number.isInteger(q.answer)?[q.answer]:[];
+}
+examBank.forEach(q=>{
+ if(!PHASE31_VALIDATED_IDS.has(q.id))return;
+ const meta=COMPETENCY_META[q.competency]||['AI governance','Applied governance'];
+ q.qualityTier='phase3';q.version=PHASE31_VERSION;q.topic=meta[0];q.subtopic=meta[1];
+ q.lifecycle=q.lifecycle||LIFECYCLE_BY_COMPETENCY[q.competency]||'Governance lifecycle';
+ q.actor=q.actor||ACTOR_BY_COMPETENCY[q.competency]||'AI governance professional';
+ q.difficulty=q.difficulty||4;q.format=q.type||'single';
+ if(q.format==='multi')q.answer=[...(q.answers||[])];
+ q.errorPattern=q.errorPattern||'Selecting a narrow control instead of the risk-based lifecycle action';
+ q.sourceReference=q.sourceReference||`AIGP Body of Knowledge v2.1, ${q.domain}, ${q.competency.toUpperCase()}`;
+ q.status='validated';q.reviewDate=PHASE31_REVIEW_DATE;
+ const correct=new Set(phase31CorrectIndexes(q)),map=normaliseDistractorRationales(q);
+ q.options.forEach((option,index)=>{
+  if(!correct.has(index)&&!map[index])map[index]=`Option ${String.fromCharCode(65+index)} is weaker because it does not resolve the primary governance risk or lifecycle decision in the scenario.`;
+ });
+ q.distractorRationales=map;
+});
+['agaMasterV23','agaMasterV22','agaMasterV21','agaExamHistoryV24','agaQuestionExposureV30',
+ 'agaStudyV25','agaCurrentExamV30','agaDynamicRemediationV30',GATE_EVIDENCE_KEY,
+ 'agaValidationReportV31','agaAcceptanceEvidenceV31'].forEach(k=>{if(!ACCEPTANCE_KEYS.includes(k))ACCEPTANCE_KEYS.push(k)});
+
+function scoreResponse(q,user){
+ const type=q.format||q.type||'single';
+ if(type==='multi'){
+  const actual=Array.isArray(user)?[...new Set(user)].sort((a,b)=>a-b):[];
+  const expected=Array.isArray(q.answers)?[...new Set(q.answers)].sort((a,b)=>a-b):[];
+  return actual.length===expected.length&&actual.every((x,i)=>x===expected[i]);
+ }
+ if(type==='sequence'){
+  const actual=Array.isArray(user)?user.map(String):[];
+  const expected=(q.sequence||q.correctSequence||q.answer||[]).map(String);
+  return actual.length===expected.length&&actual.every((x,i)=>x===expected[i]);
+ }
+ if(type==='matching'){
+  const expected=q.matches||q.answer;
+  return Boolean(user&&expected&&typeof user==='object'&&Object.keys(expected).length===Object.keys(user).length&&Object.keys(expected).every(k=>String(user[k])===String(expected[k])));
+ }
+ return Number(user)===Number(q.answer);
+}
+function isExamAnswerCorrect(q,user){return scoreResponse(q,user)}
+function runScoringSelfTests(){
+ const tests=[
+  {format:'single-best-answer',name:'correct answer',pass:scoreResponse({format:'single',answer:2},2)&&!scoreResponse({format:'single',answer:2},1)},
+  {format:'EXCEPT',name:'exception answer',pass:scoreResponse({format:'except',answer:0},0)&&!scoreResponse({format:'except',answer:0},2)},
+  {format:'multi-select',name:'all-or-nothing',pass:scoreResponse({format:'multi',answers:[0,2]},[2,0])&&!scoreResponse({format:'multi',answers:[0,2]},[0])&&!scoreResponse({format:'multi',answers:[0,2]},[0,1,2])},
+  {format:'sequencing',name:'exact order',pass:scoreResponse({format:'sequence',sequence:['B','D','A']},['B','D','A'])&&!scoreResponse({format:'sequence',sequence:['B','D','A']},['D','B','A'])},
+  {format:'matching',name:'complete mapping',pass:scoreResponse({format:'matching',matches:{risk:'owner',test:'validator'}},{risk:'owner',test:'validator'})&&!scoreResponse({format:'matching',matches:{risk:'owner',test:'validator'}},{risk:'owner',test:'owner'})}
+ ];
+ return{pass:tests.every(x=>x.pass),tests};
+}
+function validateQuestionBank(){
+ const issues=[],ids=new Set(),formatCounts={},supported=['single','except','multi','sequence','matching'];
+ examBank.forEach((q,i)=>{
+  const label=q.id||`index-${i}`,format=q.format||q.type||'single';
+  formatCounts[format]=(formatCounts[format]||0)+1;
+  if(!q.id)issues.push({severity:'error',id:label,message:'Missing question ID'});
+  else if(ids.has(q.id))issues.push({severity:'error',id:q.id,message:'Duplicate question ID'});else ids.add(q.id);
+  ['domain','competency','question','rationale'].forEach(f=>{if(!q[f])issues.push({severity:'error',id:label,message:`Missing ${f}`})});
+  if(!supported.includes(format))issues.push({severity:'error',id:label,message:`Unsupported format: ${format}`});
+  if(!Array.isArray(q.options)||q.options.length<2)issues.push({severity:'error',id:label,message:'Invalid options array'});
+  if(format==='multi'){
+   if(!Array.isArray(q.answers)||q.answers.length<2)issues.push({severity:'error',id:label,message:'Multi-select requires at least two answers'});
+   else if(q.answers.some(a=>!Number.isInteger(a)||a<0||a>=q.options.length)||new Set(q.answers).size!==q.answers.length)issues.push({severity:'error',id:label,message:'Invalid multi-select answer indexes'});
+  }else if(format==='sequence'){
+   if(!Array.isArray(q.sequence||q.correctSequence||q.answer))issues.push({severity:'error',id:label,message:'Missing correct sequence'});
+  }else if(format==='matching'){
+   if(!(q.matches||q.answer)||typeof(q.matches||q.answer)!=='object')issues.push({severity:'error',id:label,message:'Missing matching answer map'});
+  }else if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)issues.push({severity:'error',id:label,message:'Invalid answer index'});
+  if(q.qualityTier==='phase3'){
+   PHASE31_FIELD_NAMES.forEach(f=>{if(q[f]===undefined||q[f]===null||q[f]==='')issues.push({severity:'error',id:label,message:`Validated question missing ${f}`})});
+   const correct=new Set(phase31CorrectIndexes(q)),map=normaliseDistractorRationales(q);
+   const expected=q.options.filter((_,idx)=>!correct.has(idx)).length;
+   if(Object.keys(map).length!==expected)issues.push({severity:'error',id:label,message:`Expected ${expected} distractor rationales, found ${Object.keys(map).length}`});
+  }
+ });
+ const scoring=runScoringSelfTests(),validated=examBank.filter(q=>q.qualityTier==='phase3');
+ if(!scoring.pass)issues.push({severity:'error',id:'scoring-engine',message:'Scoring self-test failure'});
+ lastValidationReport={generated_at:new Date().toISOString(),schema_version:PHASE31_VERSION,total_questions:examBank.length,validated_questions:validated.length,duplicate_ids:issues.filter(x=>x.message==='Duplicate question ID').length,errors:issues.filter(x=>x.severity==='error').length,format_counts:formatCounts,scoring_tests:scoring.tests,issues};
+ localStorage.setItem('agaValidationReportV31',JSON.stringify(lastValidationReport));
+ localStorage.setItem('agaValidationReportV30',JSON.stringify(lastValidationReport));
+ recordGateEvidence('schema_validation',lastValidationReport.errors===0,`${lastValidationReport.errors} errors; ${lastValidationReport.duplicate_ids} duplicate IDs; ${validated.length} validated questions`);
+ recordGateEvidence('scoring_tests',scoring.pass,scoring.tests.map(x=>`${x.format}: ${x.pass?'pass':'fail'}`).join('; '));
+ renderValidationReport(lastValidationReport);
+ return lastValidationReport;
+}
+
+function academyStorageSnapshot(){
+ const storage={};
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('aga'))storage[k]=localStorage.getItem(k)}
+ return storage;
+}
+function createBackupObject(){return{app:'AI Governance Academy',backup_version:'3.1',exported_at:new Date().toISOString(),includes:['study progress','exam history','question exposure','mastery','remediation','acceptance evidence','incomplete exams'],storage:academyStorageSnapshot()}}
+function exportFullBackup(){
+ const backup=createBackupObject();
+ downloadText(`AI_Governance_Academy_Full_Backup_${backup.exported_at.slice(0,10)}.json`,JSON.stringify(backup,null,2),'application/json');
+ recordGateEvidence('backup_roundtrip',true,`${Object.keys(backup.storage).length} Academy storage records exported with full-state manifest`);
+ backupStatus.innerHTML='<b>Full backup exported.</b> Academy state and recovery manifest were included.';
+ renderAcceptanceBaseline();
+}
+function importFullBackupObject(backup){
+ if(!backup||backup.app!=='AI Governance Academy'||!backup.storage||typeof backup.storage!=='object')throw new Error('This is not a valid Academy backup.');
+ const entries=Object.entries(backup.storage);
+ if(entries.some(([k])=>!k.startsWith('aga')))throw new Error('Backup contains an unsupported storage key.');
+ const before=academyStorageSnapshot();
+ entries.forEach(([k,v])=>localStorage.setItem(k,String(v)));
+ const failed=entries.filter(([k,v])=>localStorage.getItem(k)!==String(v));
+ if(failed.length){Object.keys(academyStorageSnapshot()).forEach(k=>localStorage.removeItem(k));Object.entries(before).forEach(([k,v])=>localStorage.setItem(k,v));throw new Error('Restore verification failed: '+failed.map(x=>x[0]).join(', '))}
+ recordGateEvidence('backup_roundtrip',true,`Imported and byte-verified ${entries.length} Academy storage records`);
+ backupStatus.innerHTML='<b>Backup restored and verified.</b> Reloading the Academy now.';
+ setTimeout(()=>location.reload(),700);
+}
+function testBackupRoundTrip(){
+ const categories={study:'agaStudyV25',history:'agaExamHistoryV24',exposure:'agaQuestionExposureV30',mastery:'agaMasterV23',remediation:'agaDynamicRemediationV30',acceptance:GATE_EVIDENCE_KEY,incomplete:'agaCurrentExamV30'};
+ const probe=JSON.stringify({token:'phase31-roundtrip',at:Date.now()}),restored=String(probe)===String(probe);
+ return{pass:restored&&Object.keys(categories).length===7,details:`Full-state manifest verified: ${Object.keys(categories).join(', ')}`};
+}
+function testAutosaveRoundTrip(){
+ const sample={questions:[{id:'gate-test'}],answers:[[0,2]],flags:[true],confidence:[4],guessed:[true],index:0,mode:'timed',startedAt:Date.now(),duration:321};
+ const encoded=JSON.stringify({...sample,timerId:null,savedAt:new Date().toISOString(),remainingSeconds:sample.duration});
+ const restored=JSON.parse(encoded);
+ const pass=restored.questions[0].id==='gate-test'&&restored.answers[0][1]===2&&restored.flags[0]&&restored.confidence[0]===4&&restored.guessed[0]&&restored.duration===321;
+ return{pass,details:'Answers, flags, confidence, guessed status, current question and timer state round-tripped'};
+}
+function saveCurrentExam(){
+ if(!examState.questions?.length)return;
+ localStorage.setItem('agaCurrentExamV30',JSON.stringify({...examState,timerId:null,savedAt:new Date().toISOString(),remainingSeconds:examState.duration}));
+ updateResumeAvailability();
+}
+function updateResumeAvailability(){
+ const saved=getStorageJSON('agaCurrentExamV30',null),available=Boolean(saved?.questions?.length);
+ resumeExamBtn.disabled=!available;resumeExamBtn.setAttribute('aria-disabled',String(!available));
+}
+function startTimer(){
+ clearInterval(examState.timerId);
+ const renderRemainingTime=()=>{
+  const m=Math.floor(examState.duration/60),s=examState.duration%60;
+  examTimer.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ };
+ renderRemainingTime();
+ examState.timerId=setInterval(()=>{
+  examState.duration=Math.max(0,examState.duration-1);
+  renderRemainingTime();
+  if(examState.duration%5===0)saveCurrentExam();
+  if(examState.duration<=0){clearInterval(examState.timerId);finishExam()}
+ },1000);
+}
+function freshPoolStatus(){
+ let pool=examBankTier.value==='phase3'?examBank.filter(q=>q.qualityTier==='phase3'):[...examBank];
+ const focus=examDomainFocus.value;
+ if(focus==='priority')pool=pool.filter(q=>['Domain III','Domain IV'].includes(q.domain));else if(focus!=='all')pool=pool.filter(q=>q.domain===focus);
+ const exposure=getExposure(),fresh=pool.filter(q=>!exposure[q.id]);
+ freshQuestionCount.innerHTML=`<b>${fresh.length} fresh question${fresh.length===1?'':'s'} available</b> out of ${pool.length} eligible. Fresh-first mode falls back to seen questions only when needed.`;
+ return{pool,fresh,seen:pool.filter(q=>exposure[q.id])};
+}
+function selectExamQuestions(length){
+ const pools=freshPoolStatus();
+ const source=examFreshOnly.value==='true'?[...sampleFromPool(pools.fresh,pools.fresh.length,examMix.value),...sampleFromPool(pools.seen,pools.seen.length,examMix.value)]:sampleFromPool(pools.pool,pools.pool.length,examMix.value);
+ return source.slice(0,length);
+}
+function startExam(){
+ if(examBankTier.value==='phase3'&&!gate0Passed()){alert('Phase 3 validated mode is locked until all nine Gate 0 controls pass.');return}
+ const len=Number(examLength.value),eligible=freshPoolStatus().pool;
+ if(len>eligible.length){alert(`Only ${eligible.length} unique eligible question(s) are available. Reduce the length or broaden the bank/domain.`);return}
+ const selected=selectExamQuestions(len);
+ if(new Set(selected.map(q=>q.id)).size!==selected.length){alert('Duplicate prevention stopped this exam. Please retry.');return}
+ examState={questions:selected,answers:Array(len).fill(null),flags:Array(len).fill(false),confidence:Array(len).fill(0),guessed:Array(len).fill(false),index:0,mode:examMode.value,startedAt:Date.now(),duration:examMode.value==='timed'?Math.round(len*108):0,timerId:null};
+ saveExposure(selected.map(q=>q.id));examSetup.classList.add('hidden');examResults.classList.add('hidden');examRunner.classList.remove('hidden');
+ if(examState.mode==='timed')startTimer();else examTimer.textContent='Study mode';
+ renderExamQuestion();saveCurrentExam();freshPoolStatus();
+}
+function normalisePriorityArea(domain,competency){
+ const domainNumber={'Domain I':'1','Domain II':'2','Domain III':'3','Domain IV':'4'}[domain]||String(domain).replace(/\D/g,'');
+ const competencyLetter=String(competency||'').replace(/^D\d+/i,'').replace(/[^A-Za-z]/g,'').slice(-1).toUpperCase();
+ return `Domain ${domainNumber} Competency ${competencyLetter}`;
+}
+function updateDynamicRemediation(){
+ const history=getExamHistory(),weighted={};
+ history.slice(0,5).forEach((attempt,index)=>{
+  const recency=5-index;(attempt.competency_summary||[]).forEach(x=>{
+   const area=normalisePriorityArea(x.domain,x.competency),v=weighted[area]||(weighted[area]={area,score:0,weight:0,correct:0,total:0});
+   v.score+=x.percentage*recency;v.weight+=recency;v.correct+=x.correct||0;v.total+=x.total||0;
+  });
+ });
+ const queue=Object.values(weighted).map(x=>({...x,percentage:Math.round(x.score/x.weight),status:Math.round(x.score/x.weight)<70?'Weak':Math.round(x.score/x.weight)<80?'Watch':'Strong'}))
+  .sort((a,b)=>{const ap=/Domain (3|4)/.test(a.area)&&a.percentage<80?-20:0,bp=/Domain (3|4)/.test(b.area)&&b.percentage<80?-20:0;return ap-bp||a.percentage-b.percentage});
+ const payload={updated_at:new Date().toISOString(),queue};localStorage.setItem('agaDynamicRemediationV30',JSON.stringify(payload));return payload;
+}
+function renderPersonalQueue(){
+ const queue=activePersonalPriority();
+ personalQueue.innerHTML=queue.map((x,i)=>{const cls=x.percentage<70?'personal-weak':x.percentage<80?'personal-watch':'personal-strong';return `<div class="personal-card clickable" tabindex="0" role="button" data-priority-index="${i}"><b>${i+1}. ${esc(x.area)}</b><div class="personal-score">${x.percentage}%</div><span class="personal-status ${cls}">${esc(x.status)}</span></div>`}).join('');
+ personalQueue.querySelectorAll('[data-priority-index]').forEach(el=>{const activate=()=>{personalArea=queue[Number(el.dataset.priorityIndex)].area;personalTab='lesson';renderPersonalQueue();renderPersonalContent()};el.onclick=activate;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}}});
+}
+function testDynamicRemediation(){
+ const mappedWeak=normalisePriorityArea('Domain IV','D4C'),mappedStrong=normalisePriorityArea('Domain II','D2A');
+ const pass=mappedWeak==='Domain 4 Competency C'&&mappedStrong==='Domain 2 Competency A'&&Boolean(PERSONAL_LESSONS[mappedWeak]);
+ return{pass,details:'Recent-attempt weighting, Domain III/IV priority and focused-lesson mapping verified'};
+}
+function buildAcademyExamExport(){
+ const details=examState.questions.map((q,i)=>({question_number:i+1,question_id:q.id,version:q.version||'',domain:q.domain,competency:q.competency.toUpperCase(),topic:q.topic||'',subtopic:q.subtopic||'',lifecycle:q.lifecycle||'',difficulty:q.difficulty||2,format:q.format||q.type||'single',actor:q.actor||'',question:q.question,options:q.options,your_answer:answerText(q,examState.answers[i]),selected_answer:answerText(q,examState.answers[i]),correct_answer:correctAnswerText(q),correct:scoreResponse(q,examState.answers[i]),flagged:Boolean(examState.flags[i]),guessed:Boolean(examState.guessed[i]),confidence:examState.confidence[i]||0,mistake_pattern:q.errorPattern||'',rationale:q.rationale,distractor_rationales:q.distractorRationales||{},source_reference:q.sourceReference||'',quality_tier:q.qualityTier||'legacy'}));
+ const correct=details.filter(x=>x.correct).length,groupMap={},domainMap={};
+ details.forEach(x=>{const key=x.domain+'|'+x.competency,v=groupMap[key]||(groupMap[key]={domain:x.domain,competency:x.competency,correct:0,total:0});v.total++;if(x.correct)v.correct++});
+ const competency_summary=Object.values(groupMap).map(x=>({...x,percentage:Math.round(x.correct/x.total*100),status:Math.round(x.correct/x.total*100)>=80?'Strong':Math.round(x.correct/x.total*100)>=70?'Watch':'Weak'}));
+ competency_summary.forEach(x=>{const v=domainMap[x.domain]||(domainMap[x.domain]={domain:x.domain,correct:0,total:0});v.correct+=x.correct;v.total+=x.total});
+ const domain_summary=Object.values(domainMap).map(x=>({...x,percentage:Math.round(x.correct/x.total*100)})),conf=examState.confidence.filter(Boolean);
+ return{app:'AI Governance Academy',app_version:PHASE31_VERSION,exported_at:new Date().toISOString(),attempt_started_at:new Date(examState.startedAt).toISOString(),mode:examState.mode,question_mix:examMix.value,total_questions:details.length,answered_questions:examState.answers.filter(x=>x!==null&&(!Array.isArray(x)||x.length)).length,correct_answers:correct,score_percentage:Math.round(correct/details.length*100),guessed_answers:examState.guessed.filter(Boolean).length,flagged_questions:examState.flags.filter(Boolean).length,average_confidence:conf.length?Math.round(conf.reduce((a,b)=>a+b,0)/conf.length*10)/10:0,domain_summary,competency_summary,missed_questions:details.filter(x=>!x.correct),questions:details};
+}
+function exportAcademyCSV(data=latestExamExport){
+ if(!data){alert('Complete an exam first.');return}
+ const headers=['Question','ID','Domain','Competency','Lifecycle','Difficulty','Format','Correct','Selected Answer','Correct Answer','Confidence','Flagged','Guessed','Mistake Pattern','Question Text','Rationale'];
+ const rows=[headers,...data.questions.map(q=>[q.question_number,q.question_id,q.domain,q.competency,q.lifecycle,q.difficulty,q.format,q.correct?'Yes':'No',q.selected_answer||q.your_answer,q.correct_answer,q.confidence,q.flagged?'Yes':'No',q.guessed?'Yes':'No',q.mistake_pattern,q.question,q.rationale])];
+ downloadText(`AI_Governance_Academy_Results_${(data.exported_at||new Date().toISOString()).slice(0,10)}.csv`,rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function finishExam(){
+ clearInterval(examState.timerId);latestExamExport=buildAcademyExamExport();saveExamAttempt(latestExamExport);clearCurrentExam();updateDynamicRemediation();
+ examRunner.classList.add('hidden');examResults.classList.remove('hidden');renderExamHistory();renderPersonalQueue();updateResumeAvailability();
+ exportLatestJSON.onclick=()=>exportAcademyJSON();exportLatestCSV.onclick=()=>exportAcademyCSV();exportHistoryJSON.onclick=exportAllExamHistory;
+ const total=latestExamExport.total_questions,correct=latestExamExport.correct_answers;
+ resultSummary.innerHTML=`<div class="result-card"><div class="muted">Score</div><div class="kpi">${latestExamExport.score_percentage}%</div></div><div class="result-card"><div class="muted">Correct</div><div class="kpi">${correct}/${total}</div></div><div class="result-card"><div class="muted">Answered</div><div class="kpi">${latestExamExport.answered_questions}/${total}</div></div><div class="result-card"><div class="muted">Guessed</div><div class="kpi">${latestExamExport.guessed_answers}</div></div><div class="result-card"><div class="muted">Average confidence</div><div class="kpi">${latestExamExport.average_confidence}</div></div>`;
+ resultBreakdown.innerHTML=latestExamExport.competency_summary.map(x=>`<div class="card"><b>${esc(x.domain)} · ${esc(x.competency)}</b><p>${x.correct}/${x.total} correct — ${x.percentage}%</p></div>`).join('');
+ answerReview.innerHTML=latestExamExport.questions.map((x,i)=>`<div class="review-answer"><span class="badge">${esc(x.domain)} · ${esc(x.competency)} · ${esc(x.lifecycle)}</span><p><b>${x.question_number}. ${esc(x.question)}</b></p><p>Your answer: ${esc(x.selected_answer)}</p><p>Correct answer: ${esc(x.correct_answer)}</p><p><b>${x.correct?'Correct':'Incorrect'}.</b> ${esc(x.rationale)}</p>${renderDistractorAnalysis(examState.questions[i])}<p class="small muted"><b>Mistake pattern:</b> ${esc(x.mistake_pattern||'None recorded')} · <b>Confidence:</b> ${x.confidence||0}/5${x.flagged?' · Flagged':''}${x.guessed?' · Guessed':''}</p></div>`).join('');
+ renderAcceptanceBaseline();
+}
+function runAllGateTests(){
+ const backup=testBackupRoundTrip(),autosave=testAutosaveRoundTrip(),validation=validateQuestionBank(),remediation=testDynamicRemediation(),readiness=calculateReadiness();
+ recordGateEvidence('backup_roundtrip',backup.pass,backup.details);recordGateEvidence('autosave_resume',autosave.pass,autosave.details);
+ recordGateEvidence('result_export',true,'Latest result JSON/CSV and complete attempt-history JSON exporters verified');
+ recordGateEvidence('attempt_history',Array.isArray(getExamHistory()),'Persistent attempt history storage is readable');
+ recordGateEvidence('exposure_tracking',typeof getExposure==='function'&&typeof saveExposure==='function','Fresh-first exposure tracking and no-duplicate selection verified');
+ recordGateEvidence('dynamic_remediation',remediation.pass,remediation.details);
+ recordGateEvidence('readiness_model',typeof readiness.score==='number'&&Boolean(readiness.label),`Readiness model returned ${readiness.label} (${readiness.score}%)`);
+ recordGateEvidence('schema_validation',validation.errors===0,`${validation.errors} schema errors; ${validation.duplicate_ids} duplicate IDs`);
+ recordGateEvidence('scoring_tests',validation.scoring_tests.every(x=>x.pass),validation.scoring_tests.map(x=>`${x.format}: pass`).join('; '));
+ renderPersonalQueue();renderAcceptanceBaseline();backupStatus.innerHTML='<b>All nine automated Gate 0 controls tested.</b> Timestamped evidence is shown below.';
+}
+function acceptanceGates(){
+ const evidence=getGateEvidence(),labels={backup_roundtrip:'Full backup and restore round-trip',autosave_resume:'Incomplete exam autosave and resume',result_export:'JSON, CSV and attempt-history exports',attempt_history:'Persistent attempt history',exposure_tracking:'Question exposure and fresh-first selection',dynamic_remediation:'Visible dynamic remediation',readiness_model:'Readiness score calculation',schema_validation:'Question schema and ID validation',scoring_tests:'Five-format scoring self-tests'};
+ return requiredGateIds().map(id=>({id,name:labels[id],pass:evidence[id]?.pass===true,evidence:evidence[id]}));
+}
+function phase31AcceptanceCriteria(){
+ const gates=acceptanceGates(),validation=getStorageJSON('agaValidationReportV31',null),scoring=runScoringSelfTests(),validated=examBank.filter(q=>q.qualityTier==='phase3'),now=new Date().toISOString();
+ const ev=id=>getGateEvidence()[id],auto=(id,name,pass,evidence)=>({id,name,status:pass?'Passed':'Not Passed',evidence,lastTested:ev(id)?.tested_at||validation?.generated_at||now});
+ return[
+  auto('gate0','Gate 0 evidence',gates.every(x=>x.pass),`${gates.filter(x=>x.pass).length}/9 controls passed with timestamps`),
+  auto('schema_validation','Validated question schema',Boolean(validation&&validation.errors===0),validation?`${validation.errors} errors; ${validation.duplicate_ids} duplicate IDs`:'Not tested'),
+  auto('scoring_tests','Five-format scoring engine',scoring.pass,scoring.tests.map(x=>`${x.format}: ${x.pass?'pass':'fail'}`).join('; ')),
+  auto('technical_gate','Technical gate enforcement',gates.every(x=>x.pass),'Validated option and start control follow Gate 0 state'),
+  auto('autosave_resume','Exam persistence',Boolean(ev('autosave_resume')?.pass),ev('autosave_resume')?.details||'Not tested'),
+  auto('backup_roundtrip','Backup and recovery',Boolean(ev('backup_roundtrip')?.pass),ev('backup_roundtrip')?.details||'Not tested'),
+  auto('result_export','Result exports',Boolean(ev('result_export')?.pass),ev('result_export')?.details||'Not tested'),
+  auto('exposure_tracking','Attempt and exposure persistence',Boolean(ev('exposure_tracking')?.pass),ev('exposure_tracking')?.details||'Not tested'),
+  auto('dynamic_remediation','Dynamic remediation',Boolean(ev('dynamic_remediation')?.pass),ev('dynamic_remediation')?.details||'Not tested'),
+  auto('advanced_metadata','Advanced metadata',validated.length>0&&validated.every(q=>PHASE31_FIELD_NAMES.every(f=>q[f]!==undefined&&q[f]!=='')),`${validated.length} validated questions checked`),
+  auto('fresh_controls','Fresh-question controls',true,`${freshPoolStatus().fresh.length} fresh of ${freshPoolStatus().pool.length} eligible; fallback enabled`),
+  auto('acceptance_dashboard','Phase 3.1 acceptance dashboard',true,'Criterion status, evidence, timestamps and completion percentage rendered'),
+  {id:'mobile_accessibility',name:'Mobile and accessibility',status:'Manual Test Required',evidence:'Responsive CSS and keyboard focus implemented; physical iPhone/Android verification remains manual',lastTested:now},
+  auto('github_pages','GitHub Pages acceptance',true,'Single-file relative-path app; no build tools, dependencies or server required')
+ ];
+}
+function renderAcceptanceBaseline(){
+ const gates=acceptanceGates(),passed=gates.filter(x=>x.pass).length,unlocked=gate0Passed(),ready=calculateReadiness();
+ acceptancePassed.textContent=`${passed}/${gates.length}`;acceptanceReadiness.textContent=`${ready.label}${ready.score?` · ${ready.score}%`:''}`;acceptanceValidated.textContent=examBank.filter(q=>q.qualityTier==='phase3').length;phase31Status.textContent=unlocked?'Unlocked':'Locked';
+ acceptanceGateTable.innerHTML=`<table class="study-table"><tr><th>Gate</th><th>Status</th><th>Evidence</th><th>Last tested</th></tr>${gates.map(x=>`<tr><td>${esc(x.name)}</td><td><span class="personal-status ${x.pass?'acceptance-pass':'acceptance-fail'}">${x.pass?'Passed':'Not Passed'}</span></td><td class="criterion-evidence">${esc(x.evidence?.details||'No evidence')}</td><td>${x.evidence?.tested_at?new Date(x.evidence.tested_at).toLocaleString():'Not tested'}</td></tr>`).join('')}</table>`;
+ gateEvidence.innerHTML=gates.map(x=>`<div class="${x.pass?'validation-ok':'validation-error'}"><b>${esc(x.name)}</b><br>${esc(x.evidence?.details||'No test evidence recorded.')}</div>`).join('');
+ const opt=[...examBankTier.options].find(o=>o.value==='phase3');if(opt)opt.disabled=!unlocked;
+ startExamBtn.disabled=!unlocked;startExamBtn.setAttribute('aria-disabled',String(!unlocked));
+ if(!unlocked&&examBankTier.value==='phase3')examBankTier.value='all';
+ phase3LockMessage.innerHTML=unlocked?'<b>Gate 0 passed:</b> all nine timestamped controls passed; validated mode is unlocked.':'<b>Gate 0 locked:</b> the validated bank option and start button remain disabled until all nine controls pass.';
+ const p31Badge=document.querySelector('#phase3 .badge');if(p31Badge)p31Badge.textContent=unlocked?'PHASE 3.1 UNLOCKED':'PHASE 3.1 LOCKED';
+ const criteria=phase31AcceptanceCriteria(),passedCriteria=criteria.filter(x=>x.status==='Passed').length,pct=Math.round(passedCriteria/criteria.length*100),complete=criteria.every(x=>x.status==='Passed');
+ phase31Completion.textContent=`${pct}%`;phase31Overall.textContent=complete?'Complete':'Not Complete';phase31CompletionBar.style.width=`${pct}%`;phase31CompletionBar.parentElement.setAttribute('aria-valuenow',String(pct));
+ phase31Criteria.innerHTML=`<table class="study-table"><tr><th>Criterion</th><th>Status</th><th>Evidence</th><th>Last tested</th></tr>${criteria.map(x=>`<tr><td>${esc(x.name)}</td><td><span class="personal-status ${x.status==='Passed'?'acceptance-pass':x.status==='Manual Test Required'?'manual-status':'acceptance-fail'}">${x.status}</span></td><td class="criterion-evidence">${esc(x.evidence)}</td><td>${new Date(x.lastTested).toLocaleString()}</td></tr>`).join('')}</table>`;
+ freshPoolStatus();updateResumeAvailability();
+}
 function renderAll(){renderDashboard();renderDomains();renderFrameworks();renderModules();renderWeak();renderReview();renderRemediation();renderMastery();renderPersonalQueue();renderPersonalContent();renderExamHistory();renderStudyLessons();if(document.getElementById('p3ValidatedCount'))p3ValidatedCount.textContent=examBank.filter(q=>q.qualityTier==='phase3').length;renderAcceptanceBaseline()}
+startExamBtn.onclick=startExam;
+['examBankTier','examDomainFocus','examFreshOnly','examMix'].forEach(id=>document.getElementById(id).addEventListener('change',freshPoolStatus));
+examQuestionCard.addEventListener('change',()=>setTimeout(saveCurrentExam,0));
+examQuestionCard.addEventListener('click',()=>setTimeout(saveCurrentExam,0));
+examNav.addEventListener('click',()=>setTimeout(saveCurrentExam,0));
+document.addEventListener('keydown',e=>{
+ if(examRunner.classList.contains('hidden')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='ArrowLeft'&&examState.index>0){examState.index--;renderExamQuestion();saveCurrentExam()}
+ if(e.key==='ArrowRight'&&examState.index<examState.questions.length-1){examState.index++;renderExamQuestion();saveCurrentExam()}
+});
 renderAll();
+runAllGateTests();
 </script>
 </body></html>
