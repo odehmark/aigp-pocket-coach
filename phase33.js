@@ -144,6 +144,61 @@ const MATCHING_CONTENT={
 };
 
 const AUTHORED_CONTENT={
+ 'Automation bias':{
+  question:'What should the claims director do in response to this pattern?',
+  options:[
+   'Increase the visual size and colour contrast of the confidence badge, and add a brief onscreen note reminding officers to review the case before approving any recommendation',
+   'Require officers to type a written justification summarising the evidence they reviewed before approving any high-confidence recommendation',
+   'Redesign the interface to suppress or qualify the confidence badge whenever supporting evidence is incomplete, and clarify when officers must escalate for independent review',
+   'Shorten the interval between a recommendation appearing and the required approval, and add a brief confirmation step officers must complete before approving it'
+  ],answer:2,
+  rationale:'The correct response removes the misleading confidence signal precisely when evidence is weak and clarifies when independent review is required. A more prominent badge deepens reliance rather than reducing it, a typed justification does not require engaging with evidence quality, and a shorter approval window would tend to worsen automation bias rather than counter it.',
+  optionRationales:{0:'Incorrect: making the badge more prominent would likely deepen reliance on it rather than reduce automation bias.',1:'Incorrect: a brief typed justification does not require officers to engage with whether the evidence is actually complete.',2:'Correct: it removes the misleading confidence signal precisely when evidence is weak and clarifies when independent review is required.',3:'Incorrect: less time to review would tend to increase reliance on the badge rather than counter it.'}
+ },
+ 'Emergent capability':{
+  question:'What should the product risk owner do upon discovering this capability change?',
+  options:[
+   "Suspend the assistant's access to workflow-execution tools until the new capability is assessed against the approved purpose, and require the vendor to confirm exactly what changed",
+   'Keep the assistant available for staff use because the vendor update did not change the summarisation feature that was originally reviewed and approved for this purpose',
+   'Publish updated user guidance advising staff not to rely on the assistant for executing workflows, and ask managers to remind their teams about the guidance during each regular team meeting',
+   'Schedule the new capability for evaluation at the next quarterly review, and ask the vendor to submit a written summary of what the update changed and why it was introduced'
+  ],answer:0,
+  rationale:'The correct response removes the unapproved capability at its source and requires the vendor to explain the change before any reassessment. The original approval does not extend to a materially different capability, guidance depends on staff compliance rather than removing the capability, and waiting for a routine cycle leaves an unassessed capability operating.',
+  optionRationales:{0:'Correct: it removes the unapproved capability at its source and requires the vendor to explain the change before any reassessment.',1:'Incorrect: the original approval does not cover a materially different capability that now exists after the update.',2:'Incorrect: guidance depends on staff compliance and does not remove the unapproved tool-execution capability itself.',3:'Incorrect: waiting for a routine review leaves an unassessed, unapproved capability operating in the meantime.'}
+ },
+ 'Opacity and contestability':{
+  question:'What should the public-service owner do to make the appeal right meaningful?',
+  options:[
+   "Publish the model's overall accuracy statistics on the agency website so residents can see how reliable the prioritisation system is in general",
+   'Extend the appeal deadline so residents have more time to gather supporting documents before their case is reviewed by staff',
+   "Note in each appeal decision that an algorithm was one of several factors considered, and provide residents with a general description of how the prioritisation model works",
+   "Require staff to identify and explain the specific evidence that materially affected an individual's prioritisation before any appeal is decided"
+  ],answer:3,
+  rationale:"The correct response gives staff the case-specific explanatory capability the appeal right actually depends on. Aggregate accuracy statistics do not explain an individual case, more time to prepare does not resolve the missing explanation, and noting algorithmic involvement without identifying the material evidence still leaves the appeal unanswerable.",
+  optionRationales:{0:'Incorrect: aggregate accuracy statistics do not explain the specific evidence behind an individual case.',1:'Incorrect: more time to prepare does not resolve the absence of a case-specific explanation to respond to.',2:'Incorrect: acknowledging algorithmic involvement without identifying the material evidence still leaves the appeal unanswerable.',3:'Correct: it gives staff the case-specific explanatory capability the appeal right depends on.'}
+ },
+ 'Scale of harm':{
+  question:'What should the operations executive require before approving retailer-wide rollout?',
+  options:[
+   'Approve the rollout across all 1,800 stores because the severe price spikes occurred only rarely across the stores included in the small pilot',
+   'Require a defined cap on price movement and a monitored rollout in low-competition regions before extending automated pricing beyond the pilot',
+   'Approve the rollout but require the pricing team to review a sample of price changes at the end of each quarter',
+   'Approve the rollout in every region except the specific stores where price spikes were observed during the pilot'
+  ],answer:1,
+  rationale:'The correct response targets the specific condition that produced severe spikes with a bound on price movement and monitored expansion. Rarity does not offset severity, a quarterly review happens long after harm could occur, and excluding only the stores already observed leaves other low-competition stores with the same underlying condition unaddressed.',
+  optionRationales:{0:'Incorrect: rare frequency does not offset the severity of the price spikes observed.',1:'Correct: it targets the specific condition that produced severe spikes with a bound and monitored expansion.',2:'Incorrect: quarterly review occurs long after a severe price spike could already have harmed customers.',3:'Incorrect: excluding only the stores already observed does not address other low-competition stores with the same underlying condition.'}
+ },
+ 'Human-centric design':{
+  question:'What should the accessibility lead require before this chatbot proceeds past design review?',
+  options:[
+   'Require the chatbot to meet defined accessibility and language-specific success criteria for screen-reader users and minority-language callers',
+   'Approve the design for immediate full rollout because the average usability target, measured in aggregate across every user group combined, has already been met',
+   'Recommend a follow-up training session for support staff on assisting screen-reader users who contact the customer helpline through a completely separate channel',
+   'Delay the review by one full cycle and repeat usability testing with a larger combined sample drawn from across all user groups'
+  ],answer:0,
+  rationale:'The correct response sets success criteria specific to the users the chatbot is actually failing, rather than relying on an aggregate target. The average target is exactly the metric that already concealed these failures, staff training addresses a separate channel rather than the chatbot itself, and repeating the same average-based test would not surface failures specific to these user groups.',
+  optionRationales:{0:'Correct: it sets success criteria specific to the users the chatbot is actually failing, rather than relying on an aggregate target.',1:'Incorrect: the average target is exactly the metric that already concealed these specific failures.',2:'Incorrect: staff training addresses a separate channel and does not fix the chatbot these users are trying to use.',3:'Incorrect: repeating the same average-based test would not surface failures specific to these user groups.'}
+ },
  'Purpose compatibility':{
   question:'What should the insurer do before using service-call recordings to infer medication adherence and prioritise outreach?',
   options:[
