@@ -1170,7 +1170,8 @@ exportValidationBtn.onclick=exportValidationReport;
 
 const ACCEPTANCE_KEYS=[
  'agaMasterV23','agaMasterV22','agaMasterV21','agaExamHistoryV24',
- 'agaQuestionExposureV30','agaStudyV25','agaCurrentExamV30','agaDynamicRemediationV30'
+ 'agaQuestionExposureV30','agaStudyV25','agaCurrentExamV30','agaDynamicRemediationV30',
+ 'agaReadinessHistoryV33','agaAdaptiveHistoryV33','agaAttemptAuditLogV33'
 ];
 let lastValidationReport=null;
 
@@ -1776,7 +1777,7 @@ function normalisePriorityArea(domain,competency){
  return `Domain ${domainNumber} Competency ${competencyLetter}`;
 }
 function updateDynamicRemediation(){
- const history=getExamHistory(),weighted={};
+ const history=getExamHistory().filter(attempt=>!attempt.readinessExcluded&&!attempt.masteryExcluded),weighted={};
  history.slice(0,5).forEach((attempt,index)=>{
   const recency=5-index;(attempt.competency_summary||[]).forEach(x=>{
    const area=normalisePriorityArea(x.domain,x.competency),v=weighted[area]||(weighted[area]={area,score:0,weight:0,correct:0,total:0});
@@ -1822,6 +1823,8 @@ function returnToAdvancedExamEngine(retestMode=null){
  openView('exam');
  const retest=document.getElementById('p32Retest');
  if(retestMode&&retest)retest.value=retestMode;
+ const phase33Retest=document.getElementById('p33ExamType');
+ if(retestMode&&phase33Retest)phase33Retest.value=retestMode;
  renderExamHistory();
  updateResumeAvailability();
  if(typeof freshPoolStatus==='function')freshPoolStatus();
@@ -1924,4 +1927,7 @@ renderAll();
 runAllGateTests();
 </script>
 <script src="phase32.js"></script>
+<script>window.__p33Errors=[];addEventListener('error',event=>window.__p33Errors.push(String(event.error?.stack||event.message)));addEventListener('unhandledrejection',event=>window.__p33Errors.push(String(event.reason?.stack||event.reason)));</script>
+<script src="phase33.js?v=33-quarantine-1"></script>
+<script src="phase33-review.js?v=2"></script>
 </body></html>
