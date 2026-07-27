@@ -1,0 +1,448 @@
+{
+  "sample_version": "3.2-format-technical-review",
+  "review_status": "awaiting_user_approval",
+  "purpose": "Second Phase 3.2 review gate. These questions are not loaded by the live Academy.",
+  "questions": [
+    {
+      "id": "p32_review_d4a_01",
+      "domain": "Domain IV",
+      "competency": "d4a",
+      "topic": "Deployment architecture",
+      "subtopic": "Data residency, latency and vendor control",
+      "lifecycle": "Deployment planning",
+      "actor": "Architecture review board",
+      "difficulty": 4,
+      "format": "except",
+      "requiredSelections": 1,
+      "emphasisTerm": "EXCEPT",
+      "scenario": "A payments company is selecting an inference architecture for real-time fraud screening. Decisions must return within 80 milliseconds, transaction features must remain in-country, outages must not stop card authorizations, and model changes require approval by model risk. An API-hosted vendor model has the highest benchmark accuracy but processes data overseas and may update with seven days' notice. A self-hosted open-weight model is slightly less accurate, meets the latency target at the edge and can be version-pinned. The company can retain its existing rules engine as a fallback.",
+      "question": "All of the following are appropriate considerations for the deployment decision EXCEPT:",
+      "options": [
+        "Whether edge inference and the rules fallback can satisfy resilience and latency requirements under peak load",
+        "Whether the accuracy difference remains material after testing both models on representative fraud patterns and decision thresholds",
+        "Whether version pinning, approval gates and rollback evidence provide adequate control over material model changes",
+        "Whether the vendor model's higher benchmark accuracy permits the company to treat overseas processing as a documentation issue"
+      ],
+      "answer": 3,
+      "rationale": "D is the exception. Higher benchmark accuracy does not convert a data-residency constraint into a documentation matter. The other options test operational resilience, context-specific performance and change control—the evidence needed for a proportionate architecture decision.",
+      "optionRationales": {
+        "0": "Appropriate. The 80-millisecond requirement and continuity obligation make peak-load latency, local inference and fallback behavior material deployment evidence.",
+        "1": "Appropriate. Benchmark superiority may not persist on representative local patterns or at the threshold that reflects the company's false-positive and false-negative costs.",
+        "2": "Appropriate. Version control, approval and rollback directly address the requirement that model risk approve material changes.",
+        "3": "Incorrect and therefore the EXCEPT answer. Accuracy cannot displace a binding residency constraint or authorize overseas processing."
+      },
+      "technicalPrinciple": "Deployment architecture must be evaluated using context-specific latency, residency, resilience, model-version and rollback evidence.",
+      "governancePrinciple": "Performance benefits do not override legal or policy constraints; approval scope must match the evidence and controllability of the deployed system.",
+      "qualityScore": 96,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "negativeStemHasExactlyOneAnswer": true,
+        "partialCreditRejected": "not-applicable-single-answer",
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "twoPlausibleOptions": true,
+        "answerLengthBias": "pass"
+      }
+    },
+    {
+      "id": "p32_review_d4a_02",
+      "domain": "Domain IV",
+      "competency": "d4a",
+      "topic": "Model selection",
+      "subtopic": "Predictive versus generative AI",
+      "lifecycle": "Use-case evaluation",
+      "actor": "AI product governance lead",
+      "difficulty": 4,
+      "format": "not",
+      "requiredSelections": 1,
+      "emphasisTerm": "NOT",
+      "scenario": "An insurer wants to automate two activities: estimating the probability that a submitted claim will require specialist investigation, and drafting a plain-language letter explaining the final decision made by a human claims officer. The data team proposes using one large language model for both activities because it can consume the claim file and generate text. Historical claims have reliable investigation labels, while decision letters must use approved language and cite the actual policy provision applied.",
+      "question": "Which recommendation is NOT adequately supported by the scenario?",
+      "options": [
+        "Evaluate a supervised classification model for investigation triage using representative labelled claims and an approved operating threshold",
+        "Evaluate a grounded generative component for draft letters with controlled policy sources, templates and human approval",
+        "Separate validation criteria because triage requires discrimination and calibration evidence while letters require grounding and factuality evidence",
+        "Use the language model for both activities because a single architecture creates one consistent risk profile and validation approach"
+      ],
+      "answer": 3,
+      "rationale": "D is not supported. The two activities have different output types, error consequences, evidence needs and controls. A single technical component would not make their risk profiles or validation methods equivalent.",
+      "optionRationales": {
+        "0": "Supported. Reliable labels and a probability-based triage decision make supervised classification a credible candidate, subject to threshold and subgroup validation.",
+        "1": "Supported. Drafting controlled text from applicable policy sources is a plausible generative use, provided grounding, templates and human approval constrain the output.",
+        "2": "Supported. Predictive triage and grounded drafting require different technical metrics and governance evidence.",
+        "3": "Not supported and therefore correct. Architectural consolidation does not erase differences in intended use, failure mode or validation."
+      },
+      "technicalPrinciple": "Predictive classification and grounded text generation should be selected and validated against their distinct output and evidence requirements.",
+      "governancePrinciple": "Model selection should be proportional to each intended use rather than driven by architectural convenience.",
+      "qualityScore": 95,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "negativeStemHasExactlyOneAnswer": true,
+        "partialCreditRejected": "not-applicable-single-answer",
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "twoPlausibleOptions": true,
+        "answerLengthBias": "pass"
+      }
+    },
+    {
+      "id": "p32_review_d4a_03",
+      "domain": "Domain IV",
+      "competency": "d4a",
+      "topic": "Generative AI architecture",
+      "subtopic": "RAG, grounding and indirect prompt injection",
+      "lifecycle": "Pre-deployment assessment",
+      "actor": "Generative AI service owner",
+      "difficulty": 4,
+      "format": "multi",
+      "requiredSelections": 3,
+      "selectionLabel": "Which THREE actions should the organisation take? Select THREE.",
+      "scenario": "A pharmaceutical company is piloting a RAG assistant for medical-information staff. In testing, 94% of answers cite an approved document, but only 81% of cited passages support the claim made. Some retrieved documents contain third-party text that instructs the model to ignore system rules. The vector database applies document-level access controls, but chunk-level metadata does not always retain the source document's jurisdiction and effective date.",
+      "question": "Which THREE actions should the organisation take before approving the assistant? Select THREE.",
+      "options": [
+        "Evaluate claim-level grounding against the cited passages rather than relying on citation presence alone",
+        "Test and filter retrieved content for indirect prompt injection while constraining the model's tool and instruction hierarchy",
+        "Preserve jurisdiction, effective-date and access metadata at chunk level and enforce it during retrieval",
+        "Increase the context window so more approved material is available to the model for each answer",
+        "Lower temperature to make repeated answers more consistent during acceptance testing"
+      ],
+      "answers": [0, 1, 2],
+      "answer": [0, 1, 2],
+      "rationale": "A, B and C are required. They address unsupported citations, indirect prompt injection and loss of governance metadata during chunking. Larger context and lower temperature may affect behavior, but neither resolves the demonstrated evidence, security or retrieval-control failures.",
+      "optionRationales": {
+        "0": "Selected. Citation presence is not sufficient evidence of grounding when cited passages fail to support the generated claims.",
+        "1": "Selected. Retrieved third-party instructions create an indirect prompt-injection path that must be tested and constrained before approval.",
+        "2": "Selected. Retrieval cannot apply jurisdiction, currency and authorization controls reliably if chunk metadata loses those attributes.",
+        "3": "Not selected, plausibility 4/5. More context may improve coverage but can also introduce conflicting or irrelevant material; it does not correct unsupported claims or missing metadata.",
+        "4": "Not selected, plausibility 4/5. Lower temperature may reduce output variability but does not establish factual grounding or neutralize malicious retrieved instructions."
+      },
+      "technicalPrinciple": "RAG assurance requires claim-level grounding, secure retrieval, preserved metadata and protection against indirect prompt injection.",
+      "governancePrinciple": "Approval must rely on evidence that sources are authoritative, applicable, accessible and actually support the output.",
+      "qualityScore": 97,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "requiredCount": 3,
+        "tooFewRejected": true,
+        "tooManyRejected": true,
+        "partialCreditRejected": true,
+        "exactSetPasses": true,
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "fourOfFivePlausible": true
+      }
+    },
+    {
+      "id": "p32_review_d4c_04",
+      "domain": "Domain IV",
+      "competency": "d4c",
+      "topic": "Deployment controls",
+      "subtopic": "Canary release and rollback",
+      "lifecycle": "Deployment",
+      "actor": "Production change authority",
+      "difficulty": 4,
+      "format": "multi",
+      "requiredSelections": 3,
+      "selectionLabel": "Which THREE actions should the organisation take? Select THREE.",
+      "scenario": "A utility plans to replace a demand-forecasting model used to schedule generation capacity. Offline testing shows lower average error, but the new model has not experienced a heatwave. Under-forecasting during extreme demand could threaten service continuity; over-forecasting increases cost and emissions. The platform supports shadow inference, regional canary release and immediate rollback. Operations wants a full release before summer to obtain the projected savings.",
+      "question": "Which THREE actions should the organisation take? Select THREE.",
+      "options": [
+        "Run the new model in shadow mode against live conditions and compare error patterns with the approved model",
+        "Define heatwave-specific thresholds, operational overrides and rollback triggers before production authority is granted",
+        "Use a limited regional canary with capacity safeguards after shadow evidence meets the release criteria",
+        "Approve full deployment because lower average offline error is the most representative measure available before summer",
+        "Retain the old model only as an archival benchmark because automatic rollback could perpetuate its higher average error"
+      ],
+      "answers": [0, 1, 2],
+      "answer": [0, 1, 2],
+      "rationale": "A, B and C form a proportionate evidence-to-release sequence: observe production inference safely, define consequential-condition controls, then limit initial exposure with safeguards. Average offline performance does not resolve the heatwave evidence gap, and rollback requires an operationally available prior version.",
+      "optionRationales": {
+        "0": "Selected. Shadow inference produces production-context evidence without allowing the unvalidated model to control generation scheduling.",
+        "1": "Selected. Extreme-demand consequences require condition-specific thresholds, human authority and rollback criteria rather than aggregate error alone.",
+        "2": "Selected. A safeguarded canary limits exposure while testing whether shadow evidence transfers to controlled operation.",
+        "3": "Not selected, plausibility 4/5. Average error is meaningful, but it can conceal asymmetric extreme-condition risk and does not justify full exposure.",
+        "4": "Not selected, plausibility 3/5. Archiving preserves evidence but not operational fallback; rollback requires a tested, deployable prior version."
+      },
+      "technicalPrinciple": "Shadow inference, canary release, condition-specific thresholds and versioned rollback reduce uncertainty during production transition.",
+      "governancePrinciple": "Release scope should be proportional to the evidence available and the severity of foreseeable failure modes.",
+      "qualityScore": 96,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "requiredCount": 3,
+        "tooFewRejected": true,
+        "tooManyRejected": true,
+        "partialCreditRejected": true,
+        "exactSetPasses": true,
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "fourOfFivePlausible": true
+      }
+    },
+    {
+      "id": "p32_review_d3b_05",
+      "domain": "Domain III",
+      "competency": "d3b",
+      "topic": "Validation design",
+      "subtopic": "Leakage, subgroup performance and threshold selection",
+      "lifecycle": "Validation",
+      "actor": "Independent validation lead",
+      "difficulty": 4,
+      "format": "multi",
+      "requiredSelections": 3,
+      "selectionLabel": "Which THREE findings must be resolved before release? Select THREE.",
+      "scenario": "A hiring model predicts which applicants will pass probation. Overall test accuracy is 84%. Validation reveals that interview-score features were added to historical records after hiring decisions, the positive class represents only 12% of applicants, and false-negative rates are 9% for the largest applicant group and 24% for a smaller group. The product team selected the operating threshold that maximizes overall accuracy. A separate untouched test set exists but has not been used.",
+      "question": "Which THREE findings must be resolved before release? Select THREE.",
+      "options": [
+        "Potential target leakage from interview-score features that would not exist at the real prediction point",
+        "Threshold selection based only on aggregate accuracy despite asymmetric and subgroup error consequences",
+        "The absence of final confirmation on the untouched test set after design and threshold choices are frozen",
+        "Class imbalance, because any dataset with a positive class below 20% is unsuitable for supervised learning",
+        "The difference in subgroup false-negative rates, because identical rates are always required before deployment",
+        "The use of probation outcomes as labels, because employment models may use only unsupervised learning"
+      ],
+      "answers": [0, 1, 2],
+      "answer": [0, 1, 2],
+      "rationale": "A, B and C identify concrete evidence failures: likely leakage, an unjustified threshold objective and missing final evaluation on untouched data. Class imbalance and subgroup disparity require treatment and interpretation, but D and E state unsupported absolute rules; F incorrectly excludes supervised learning.",
+      "optionRationales": {
+        "0": "Selected. A feature created after the prediction point can leak outcome-related information and inflate validation performance.",
+        "1": "Selected. Maximizing aggregate accuracy ignores the stated subgroup disparity and the potentially different consequences of false positives and false negatives.",
+        "2": "Selected. Final evaluation on untouched data is necessary after the model and threshold are fixed to estimate generalization without tuning contamination.",
+        "3": "Not selected, plausibility 4/5. The 12% class rate requires appropriate sampling, metrics and validation, but no universal 20% suitability threshold exists.",
+        "4": "Not selected, plausibility 4/5. The disparity is material and requires investigation, but governance does not impose an unsupported rule that all subgroup rates must be identical.",
+        "5": "Not selected, plausibility 3/5. Supervised learning can be appropriate if labels, purpose, features and validation are defensible."
+      },
+      "technicalPrinciple": "Reliable validation separates prediction-time features, freezes design before untouched testing and selects thresholds using relevant error and subgroup evidence.",
+      "governancePrinciple": "Release evidence must reflect actual operating conditions and the distribution of consequential errors, not only aggregate accuracy.",
+      "qualityScore": 98,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "requiredCount": 3,
+        "tooFewRejected": true,
+        "tooManyRejected": true,
+        "partialCreditRejected": true,
+        "exactSetPasses": true,
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "threeOfSixPlausibleDistractors": true
+      }
+    },
+    {
+      "id": "p32_review_d4a_06",
+      "domain": "Domain IV",
+      "competency": "d4a",
+      "topic": "Model selection",
+      "subtopic": "Task-specific versus foundation models",
+      "lifecycle": "Use-case evaluation",
+      "actor": "Clinical AI governance committee",
+      "difficulty": 4,
+      "format": "multi",
+      "requiredSelections": 2,
+      "selectionLabel": "Which TWO actions should the organisation take? Select TWO.",
+      "scenario": "A clinic wants to prioritize radiology studies likely to contain a time-critical finding. A task-specific supervised model has been validated on the clinic's imaging devices and returns a calibrated risk score in two seconds. A multimodal foundation model can also draft narrative findings and answer clinicians' questions, but its local-device performance, calibration and failure modes have not been independently validated. Clinicians value the broader capability, while the approved use case is limited to queue prioritization.",
+      "question": "Which TWO actions should the organisation take? Select TWO.",
+      "options": [
+        "Prefer the validated task-specific model for the approved prioritization use while monitoring calibration and subgroup performance",
+        "Assess the foundation model's additional capabilities as separate intended uses with their own evidence and oversight requirements",
+        "Select the foundation model because one model reduces integration points and therefore lowers overall governance risk",
+        "Use the foundation model for prioritization but disable narrative output until post-deployment monitoring confirms reliability",
+        "Average the two models' scores so the validated model compensates for uncertainty in the foundation model"
+      ],
+      "answers": [0, 1],
+      "answer": [0, 1],
+      "rationale": "A and B align model choice with the approved use and available evidence while allowing broader capabilities to be assessed separately. Consolidation, feature disabling and score averaging do not supply missing validation or establish that the foundation model is fit for prioritization.",
+      "optionRationales": {
+        "0": "Selected. The task-specific model is validated for the actual decision, devices and latency requirement, subject to continuing performance oversight.",
+        "1": "Selected. Drafting and question-answering change intended use, error modes and oversight needs and therefore require separate assessment.",
+        "2": "Not selected, plausibility 4/5. Fewer integration points can reduce some operational risks, but model breadth and unvalidated capabilities can increase governance complexity.",
+        "3": "Not selected, plausibility 4/5. Disabling narrative output narrows functionality but does not validate calibration, device performance or prioritization failures.",
+        "4": "Not selected, plausibility 3/5. Combining scores can mask disagreement and creates a new unvalidated ensemble rather than transferring assurance."
+      },
+      "technicalPrinciple": "A task-specific model and a foundation model must be evaluated against the intended task, calibration, latency, device context and failure modes.",
+      "governancePrinciple": "Additional capability is not automatically beneficial; each materially different intended use requires proportionate evidence and oversight.",
+      "qualityScore": 96,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "requiredCount": 2,
+        "tooFewRejected": true,
+        "tooManyRejected": true,
+        "partialCreditRejected": true,
+        "exactSetPasses": true,
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "fourOfFivePlausible": true
+      }
+    },
+    {
+      "id": "p32_review_d4a_07",
+      "domain": "Domain IV",
+      "competency": "d4a",
+      "topic": "Model selection",
+      "subtopic": "Classification, regression and operational thresholds",
+      "lifecycle": "Design and selection",
+      "actor": "Credit risk product owner",
+      "difficulty": 4,
+      "format": "single",
+      "requiredSelections": 1,
+      "scenario": "A lender wants a system to route applications either to straight-through approval, specialist review or rejection. Historical data includes final repayment loss, prior approval decisions and verified applicant features. Business teams propose a regression model predicting monetary loss, while operations proposes a three-class classifier matching the desired routes. Past approval decisions reflect a policy that disadvantaged applicants with irregular income, and the lender plans to change its risk appetite next year.",
+      "question": "What is the BEST model-selection approach?",
+      "options": [
+        "Train the three-class classifier on prior routing decisions because its outputs directly match the operational workflow",
+        "Evaluate a loss-prediction model and derive reviewed routing thresholds aligned to current risk appetite, while testing representativeness and subgroup effects",
+        "Train both models and select whichever reproduces historical approval rates most accurately across the full applicant population",
+        "Use unsupervised clustering to avoid inheriting bias from historical decisions, then assign each cluster to an operational route"
+      ],
+      "answer": 1,
+      "rationale": "B is best because monetary loss is closer to the underlying risk outcome than historically biased routing labels. Governance must still examine feature and outcome quality, subgroup effects and the thresholds that translate predictions into current decisions. The approach does not assume regression is inherently superior; it is preferable in this scenario because it separates outcome estimation from a changing policy.",
+      "optionRationales": {
+        "0": "Plausibility 5/5. Direct route labels simplify integration, but they encode the prior policy and its disadvantage, making historical replication an unsuitable objective.",
+        "1": "Correct. It uses a relevant outcome while making the policy thresholds explicit, reviewable and adaptable.",
+        "2": "Plausibility 4/5. Comparative testing is sensible, but historical approval-rate reproduction is not a defensible selection criterion when those decisions reflect the identified policy problem.",
+        "3": "Plausibility 4/5. Clustering avoids direct routing labels, but clusters have no inherent risk meaning and assigning routes can reintroduce the same bias without validated outcome evidence."
+      },
+      "technicalPrinciple": "Classification and regression choices depend on the target being estimated, label quality and how model outputs will be converted into operational decisions.",
+      "governancePrinciple": "Model objectives and thresholds must reflect current legitimate decision criteria rather than reproduce historically problematic policy.",
+      "qualityScore": 97,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "partialCreditRejected": "not-applicable-single-answer",
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "twoPlausibleOptions": true,
+        "answerLengthBias": "pass"
+      }
+    },
+    {
+      "id": "p32_review_d4c_08",
+      "domain": "Domain IV",
+      "competency": "d4c",
+      "topic": "Production monitoring",
+      "subtopic": "Concept drift and human override evidence",
+      "lifecycle": "Monitoring and change",
+      "actor": "Model operations committee",
+      "difficulty": 4,
+      "format": "sequence",
+      "requiredSelections": 4,
+      "scenario": "A claims-severity model has stable input distributions and unchanged technical performance on its original labels. Human adjusters' override rate has nevertheless risen from 8% to 27% since a new repair-cost regime took effect. Overrides are concentrated in regions with rapidly increasing labor costs. The model owner proposes immediate retraining on the most recent claims, but many of those claims remain unsettled and do not yet have reliable final-cost labels.",
+      "question": "Place the following actions in the MOST appropriate order.",
+      "options": [
+        "Assess whether the repair-cost regime changed the relationship between existing features and claim severity, including regional override reasons",
+        "Apply a documented interim control for affected regions and define escalation thresholds while the investigation continues",
+        "Establish a reliable labelled outcome window and validation plan before retraining or changing production thresholds",
+        "Validate the revised model or threshold against regional performance and approve a controlled release with rollback criteria"
+      ],
+      "sequence": [0, 1, 2, 3],
+      "answer": [0, 1, 2, 3],
+      "rationale": "A-B-C-D is the appropriate sequence: diagnose suspected concept drift using override evidence, limit current exposure, obtain reliable labels and a defensible validation design, then validate and govern release. Immediate retraining on unsettled claims risks learning from incomplete targets.",
+      "optionRationales": {
+        "0": "First. Stable inputs do not exclude concept drift; the new cost regime may have changed the feature-to-outcome relationship.",
+        "1": "Second. Concentrated overrides justify a scoped interim control while evidence is developed.",
+        "2": "Third. Retraining and threshold changes require reliable final-cost labels and a validation plan.",
+        "3": "Fourth. Production change follows validation and must include controlled release and rollback."
+      },
+      "technicalPrinciple": "Concept drift can occur without data drift; override patterns may be leading evidence, but retraining requires reliable labels and revalidation.",
+      "governancePrinciple": "Material changes should follow diagnosis, interim risk treatment, evidence development, validation and controlled approval.",
+      "qualityScore": 96,
+      "scoringValidation": {
+        "exactSequenceRequired": true,
+        "partialOrderRejected": true,
+        "wrongOrderRejected": true,
+        "duplicateOptions": false,
+        "scenarioDependent": true
+      }
+    },
+    {
+      "id": "p32_review_d3b_09",
+      "domain": "Domain III",
+      "competency": "d3b",
+      "topic": "Performance metrics",
+      "subtopic": "Precision, recall and class imbalance",
+      "lifecycle": "Validation",
+      "actor": "Safety analytics governance lead",
+      "difficulty": 4,
+      "format": "single",
+      "requiredSelections": 1,
+      "scenario": "A rail operator is validating a model that flags images of track defects for human review. Defects occur in 2% of images. At threshold X, recall is 96% and precision is 18%, producing more alerts than inspectors can review before the next train. At threshold Y, recall is 82% and precision is 51%, fitting inspection capacity. Missed critical defects can cause severe harm, while unresolved alert backlogs also delay intervention. The team has not separated critical from non-critical defect types in its metrics.",
+      "question": "What should the governance lead recommend before selecting a production threshold?",
+      "options": [
+        "Choose threshold X because safety-related models should always maximize recall regardless of review capacity",
+        "Choose threshold Y because a threshold that fits operational capacity creates the most reliable control",
+        "Stratify performance by defect severity and define a triage and escalation design that tests both missed-critical-defect risk and review capacity",
+        "Average the precision and recall values at both thresholds and select the threshold with the higher combined percentage"
+      ],
+      "answer": 2,
+      "rationale": "C is best. Aggregate precision and recall conceal whether the missed cases are critical and whether alert volume makes the human control ineffective. Severity-stratified evidence and an operational triage design are needed before a defensible threshold can be approved.",
+      "optionRationales": {
+        "0": "Plausibility 5/5. High recall is important for safety, but an unreviewable alert volume can make the nominal human safeguard ineffective and delay genuine interventions.",
+        "1": "Plausibility 5/5. Operational feasibility matters, but choosing Y without understanding the severity of missed defects may accept intolerable safety risk.",
+        "2": "Correct. It connects technical error evidence to consequence, capacity and the intended human control.",
+        "3": "Plausibility 3/5. A combined percentage obscures the different meanings and consequences of precision and recall and is not a justified decision metric."
+      },
+      "technicalPrinciple": "Threshold selection under class imbalance requires interpreting precision and recall in relation to severity, alert volume and downstream capacity.",
+      "governancePrinciple": "A human-review control is effective only when the organization can act on its outputs within the relevant risk window.",
+      "qualityScore": 98,
+      "scoringValidation": {
+        "exactSelectionCount": true,
+        "partialCreditRejected": "not-applicable-single-answer",
+        "duplicateOptions": false,
+        "scenarioDependent": true,
+        "technicalEvidenceRequired": true,
+        "answerLengthBias": "pass"
+      }
+    },
+    {
+      "id": "p32_review_d4a_10",
+      "domain": "Domain IV",
+      "competency": "d4a",
+      "topic": "Generative AI architecture",
+      "subtopic": "Fine-tuning, continued pretraining and RAG",
+      "lifecycle": "Architecture selection",
+      "actor": "Enterprise AI design authority",
+      "difficulty": 4,
+      "format": "matching",
+      "requiredSelections": 4,
+      "scenario": "A professional-services firm is designing four controlled capabilities: answering questions from frequently changing internal policies with citations; producing drafts in the firm's established writing style; improving a model's familiarity with a large corpus of domain language that lacks task labels; and enforcing a small number of mandatory response structures without changing model weights. The design authority must match each need to the most proportionate initial technique before detailed risk assessment.",
+      "question": "Match each capability to the MOST appropriate initial technique.",
+      "prompts": {
+        "policy_answers": "Current policy answers with source attribution",
+        "writing_style": "Consistent firm-specific drafting style using reviewed examples",
+        "domain_language": "Broad domain-language adaptation from an unlabeled corpus",
+        "response_structure": "Mandatory response structure and instruction pattern"
+      },
+      "choices": {
+        "rag": "Retrieval-augmented generation",
+        "fine_tuning": "Supervised fine-tuning",
+        "continued_pretraining": "Continued pretraining",
+        "prompt_engineering": "Prompt engineering with structured output controls"
+      },
+      "matches": {
+        "policy_answers": "rag",
+        "writing_style": "fine_tuning",
+        "domain_language": "continued_pretraining",
+        "response_structure": "prompt_engineering"
+      },
+      "answer": {
+        "policy_answers": "rag",
+        "writing_style": "fine_tuning",
+        "domain_language": "continued_pretraining",
+        "response_structure": "prompt_engineering"
+      },
+      "rationale": "The mapping is proportionate to the stated need: RAG supports current attributable sources; supervised fine-tuning can adapt reviewed task behavior or style; continued pretraining adapts domain-language familiarity from unlabeled text; and prompt engineering can enforce limited structures without changing weights. Each technique still requires separate data, security and validation assessment.",
+      "optionRationales": {
+        "policy_answers": "RAG is correct because the source changes frequently and answers require attribution. Fine-tuning would make currency and source deletion harder to govern.",
+        "writing_style": "Supervised fine-tuning is appropriate when reviewed examples define the desired drafting behavior. RAG alone retrieves content but does not reliably establish style.",
+        "domain_language": "Continued pretraining fits broad adaptation from a large unlabeled domain corpus; supervised fine-tuning normally requires task examples or labels.",
+        "response_structure": "Prompt and structured-output controls are the proportionate initial choice for a limited response schema; weight changes would add unnecessary development and validation scope."
+      },
+      "technicalPrinciple": "RAG, fine-tuning, continued pretraining and prompt engineering solve different adaptation problems and create different update and assurance burdens.",
+      "governancePrinciple": "Choose the least complex technique that can satisfy the intended use, then assess its data rights, change control, security and evidence requirements.",
+      "qualityScore": 95,
+      "scoringValidation": {
+        "completeMapRequired": true,
+        "partialMapRejected": true,
+        "duplicateAssignmentsRejected": true,
+        "exactMapPasses": true,
+        "scenarioDependent": true,
+        "technicalTerminologyConsistent": true
+      }
+    }
+  ]
+}

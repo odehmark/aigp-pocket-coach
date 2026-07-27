@@ -343,10 +343,16 @@ button:disabled,select:disabled{cursor:not-allowed;opacity:.55}
     <div class="panel">
   <div class="exam-top">
     <div><h2>Exam Results</h2><p class="muted">Your latest attempt is saved in this browser.</p></div>
-    <div class="row">
+    <div class="row" id="examResultExportControls">
       <button class="action" id="exportLatestJSON">Export Results (JSON)</button>
       <button class="action secondary" id="exportLatestCSV">Export Results (CSV)</button>
       <button class="action secondary" id="exportHistoryJSON">Export All Attempts</button>
+    </div>
+    <div class="row" id="examResultActions">
+      <button class="action" id="backToExamSetup">Back to Advanced Exam Engine</button>
+      <button class="action secondary" id="reviewCompletedAttempt">Review Attempt</button>
+      <button class="action secondary" id="retakeMissedQuestions">Retake Missed Questions</button>
+      <button class="action secondary" id="returnFromExamToDashboard">Return to Dashboard</button>
     </div>
   </div>
   <div class="result-grid" id="resultSummary"></div>
@@ -1806,9 +1812,45 @@ function exportAcademyCSV(data=latestExamExport){
  const rows=[headers,...data.questions.map(q=>[q.question_number,q.question_id,q.domain,q.competency,q.lifecycle,q.difficulty,q.format,q.correct?'Yes':'No',q.selected_answer||q.your_answer,q.correct_answer,q.confidence,q.flagged?'Yes':'No',q.guessed?'Yes':'No',q.mistake_pattern,q.question,q.rationale])];
  downloadText(`AI_Governance_Academy_Results_${(data.exported_at||new Date().toISOString()).slice(0,10)}.csv`,rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 }
+function returnToAdvancedExamEngine(retestMode=null){
+ clearInterval(examState.timerId);
+ examState={questions:[],answers:[],flags:[],confidence:[],guessed:[],index:0,mode:'study',startedAt:null,duration:0,timerId:null};
+ clearCurrentExam();
+ examRunner.classList.add('hidden');
+ examResults.classList.add('hidden');
+ examSetup.classList.remove('hidden');
+ openView('exam');
+ const retest=document.getElementById('p32Retest');
+ if(retestMode&&retest)retest.value=retestMode;
+ renderExamHistory();
+ updateResumeAvailability();
+ if(typeof freshPoolStatus==='function')freshPoolStatus();
+ examSetup.setAttribute('tabindex','-1');
+ examSetup.scrollIntoView({block:'start'});
+ examSetup.focus({preventScroll:true});
+}
+function ensureExamResultActions(){
+ const results=document.getElementById('examResults');
+ const exports=document.getElementById('examResultExportControls')||results?.querySelector('.exam-top .row');
+ if(!results||!exports)return null;
+ let actions=document.getElementById('examResultActions');
+ if(!actions){
+  actions=document.createElement('div');
+  actions.className='row';
+  actions.id='examResultActions';
+  actions.innerHTML='<button class="action" id="backToExamSetup">Back to Advanced Exam Engine</button><button class="action secondary" id="reviewCompletedAttempt">Review Attempt</button><button class="action secondary" id="retakeMissedQuestions">Retake Missed Questions</button><button class="action secondary" id="returnFromExamToDashboard">Return to Dashboard</button>';
+  exports.insertAdjacentElement('afterend',actions);
+ }
+ document.getElementById('backToExamSetup').onclick=()=>returnToAdvancedExamEngine();
+ document.getElementById('reviewCompletedAttempt').onclick=()=>document.getElementById('answerReview')?.scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('retakeMissedQuestions').onclick=()=>returnToAdvancedExamEngine('missed');
+ document.getElementById('returnFromExamToDashboard').onclick=()=>{clearInterval(examState.timerId);openView('dashboard');window.scrollTo({top:0,behavior:'smooth'})};
+ return actions;
+}
 function finishExam(){
  clearInterval(examState.timerId);latestExamExport=buildAcademyExamExport();saveExamAttempt(latestExamExport);clearCurrentExam();updateDynamicRemediation();
  examRunner.classList.add('hidden');examResults.classList.remove('hidden');renderExamHistory();renderPersonalQueue();updateResumeAvailability();
+ ensureExamResultActions();
  exportLatestJSON.onclick=()=>exportAcademyJSON();exportLatestCSV.onclick=()=>exportAcademyCSV();exportHistoryJSON.onclick=exportAllExamHistory;
  const total=latestExamExport.total_questions,correct=latestExamExport.correct_answers;
  resultSummary.innerHTML=`<div class="result-card"><div class="muted">Score</div><div class="kpi">${latestExamExport.score_percentage}%</div></div><div class="result-card"><div class="muted">Correct</div><div class="kpi">${correct}/${total}</div></div><div class="result-card"><div class="muted">Answered</div><div class="kpi">${latestExamExport.answered_questions}/${total}</div></div><div class="result-card"><div class="muted">Guessed</div><div class="kpi">${latestExamExport.guessed_answers}</div></div><div class="result-card"><div class="muted">Average confidence</div><div class="kpi">${latestExamExport.average_confidence}</div></div>`;
@@ -1881,4 +1923,5 @@ document.addEventListener('keydown',e=>{
 renderAll();
 runAllGateTests();
 </script>
+<script src="phase32.js"></script>
 </body></html>
