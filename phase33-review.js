@@ -5,8 +5,26 @@ const h=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const read=()=>{try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||'{"questions":{},"checklist":{}}')}catch{return{questions:{},checklist:{}}}};
 const write=value=>localStorage.setItem(REVIEW_KEY,JSON.stringify(value));
 const normalise=value=>String(value||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const words=value=>new Set(normalise(value).split(' ').filter(x=>x.length>2));
-const similarity=(a,b)=>{const aa=words(a),bb=words(b);if(!aa.size&&!bb.size)return 100;const overlap=[...aa].filter(x=>bb.has(x)).length;return Math.round(200*overlap/(aa.size+bb.size||1))};
+const STOPWORDS=new Set(['the','a','an','and','or','but','if','then','because','before','after','while','with','without','within','into','onto','from','that','this','these','those','its','their','they','them','it','is','are','was','were','be','been','being','to','of','in','on','for','as','by','at','not','no','do','does','did','has','have','had','can','could','should','would','will','shall','may','might','must','than','so','such','also','only','each','any','all','both','more','most','other','some','own','same','too','very','just','about','above','below','between','under','over','again','further','once','here','there','when','where','why','how','which','who','whom','what','you','your','our']);
+const contentWords=value=>normalise(value).split(' ').filter(x=>x.length>2&&!STOPWORDS.has(x));
+const trigrams=value=>{const w=contentWords(value),grams=[];for(let i=0;i<=w.length-3;i++)grams.push(w.slice(i,i+3).join(' '));return grams};
+const similarity=(a,b)=>{
+ const ga=trigrams(a),gb=trigrams(b);
+ if(ga.length&&gb.length){
+  const sa=new Set(ga),sb=new Set(gb),overlap=[...sa].filter(x=>sb.has(x)).length;
+  return Math.round(200*overlap/(sa.size+sb.size||1));
+ }
+ // Fewer than 3 content words on at least one side (e.g. a short matching-question
+ // choice label like "Risk owner" or "Impact assessment"): trigram overlap is
+ // undefined, and a substring/single-word match would falsely flag any sentence
+ // that happens to contain a common short domain term as a near-duplicate. Exact
+ // verbatim duplicates are already caught separately by the repeated-sentence
+ // check, so only exact content-word equality counts here.
+ const an=contentWords(a).join(' '),bn=contentWords(b).join(' ');
+ if(!an&&!bn)return 100;
+ if(!an||!bn)return 0;
+ return an===bn?100:0;
+};
 const formatOf=q=>q.format||q.type||'single';
 const optionsOf=q=>Array.isArray(q.options)?q.options:Object.values(q.choices||{});
 const correctOf=q=>{
@@ -72,6 +90,19 @@ const amendmentLog=questions=>{
  });
  rows.forEach(x=>amendedIds.add(x.id));return rows;
 };
+const ARCHETYPES=[
+ {name:'Existing-arrangement excuse',pattern:/\balready\b[^.]{0,40}\b(in place|lawful(ly)?|document(ed)?|assur(ed|ance)|describ(ed|es)|contractual(ly)?|establish(ed)?|exist(s|ing)?)\b/i},
+ {name:'Formal-label-over-substance excuse',pattern:/\bformally\b|\bnominally\b|\btechnically\b/i},
+ {name:'Generic-notice-or-disclaimer excuse',pattern:/\b(general (privacy notice|disclaimer|compliance statement)|add(ing)? a general)\b/i},
+ {name:'Independent-discretion excuse',pattern:/\bindependently\b|\bown discretion\b|\bretain(s)? (final )?discretion\b/i},
+ {name:'Defer-to-later-monitoring excuse',pattern:/\bmonitor(ing)?\b[^.]{0,40}\bafter\b|\breview it later\b|\blater review\b|\bfor later review\b/i}
+];
+const distractorsOf=q=>{
+ const opts=optionsOf(q);
+ if(Array.isArray(q.answers))return opts.filter((_,i)=>!q.answers.includes(i));
+ if(Number.isInteger(q.answer))return opts.filter((_,i)=>i!==q.answer);
+ return[];
+};
 const defects=(questions,originality)=>{
  const rows=[];
  const add=(q,type,status,evidence,test)=>rows.push({id:q.id,type,status,evidence,test});
@@ -87,8 +118,29 @@ const defects=(questions,originality)=>{
   if(format==='multi'&&(!Number.isInteger(q.requiredSelections||q.selectCount)||!(q.answers||Array.isArray(q.answer))))add(q,'Ambiguous multi-select choices','Open','Required selection count or answer set is incomplete.','Failed');
   if(rationaleRows(q).some(x=>/No separate/.test(x.rationale)))add(q,'Rationale mismatch or omission','Retest Required','At least one option lacks a dedicated rationale.','Retest Required');
   if((format==='except'||format==='not')&&/\b(?:EXCEPT|NOT)\b/.test(stem))add(q,'Negative-stem renderer','Closed','Explicit uppercase negative term is present in the stored visible stem.','Passed');
+  if(Number.isInteger(q.answer)&&opts.length>1){
+   const lens=opts.map(o=>String(o).length),maxLen=Math.max(...lens);
+   if(lens[q.answer]===maxLen&&lens.filter(l=>l===maxLen).length===1)add(q,'Correct option is the longest option','Open',`Answer length ${lens[q.answer]} vs other options ${lens.filter((_,i)=>i!==q.answer).join(', ')}.`,'Failed');
+  }
  });
  [...seen.entries()].filter(([,ids])=>new Set(ids).size>1).forEach(([text,ids])=>[...new Set(ids)].forEach(id=>{const q=questions.find(x=>x.id===id);add(q,'Repeated answer sentence','Open',`Shared by ${[...new Set(ids)].join(', ')}: ${text}`,'Failed')}));
+ const archetypeHits=new Map();
+ questions.forEach(q=>distractorsOf(q).forEach(option=>{
+  ARCHETYPES.forEach(({name,pattern})=>{
+   if(!pattern.test(option))return;
+   if(!archetypeHits.has(name))archetypeHits.set(name,new Map());
+   const byQuestion=archetypeHits.get(name);
+   if(!byQuestion.has(q.id))byQuestion.set(q.id,[]);
+   byQuestion.get(q.id).push(option);
+  });
+ }));
+ archetypeHits.forEach((byQuestion,name)=>{
+  if(byQuestion.size<3)return;
+  byQuestion.forEach((matches,id)=>{
+   const q=questions.find(x=>x.id===id);
+   add(q,`Reused distractor archetype: ${name}`,'Open',`"${matches[0]}" — same archetype used in ${byQuestion.size} questions: ${[...byQuestion.keys()].join(', ')}.`,'Failed');
+  });
+ });
  return rows;
 };
 function createShell(){
@@ -165,6 +217,8 @@ function testsView(questions,originality,defectRows){
   ['Question-quality validation',questions.every(q=>(q.qualityScore||0)>=85),`Range ${Math.min(...questions.map(q=>q.qualityScore||0))}–${Math.max(...questions.map(q=>q.qualityScore||0))}`],
   ['Option-originality validation',Object.values(originality).every(x=>x>=90),`Minimum ${Math.min(...Object.values(originality))}`],['Option-distinctiveness validation',questions.every(q=>distinctiveness(q)>=90),`Minimum ${Math.min(...questions.map(distinctiveness))}`],
   ['Domain-specificity validation',questions.every(q=>domainSpecificity(q)>=90),`Minimum ${Math.min(...questions.map(domainSpecificity))}`],['Single-best-answer integrity validation',questions.every(q=>integrityScore(q)>=90),`Minimum ${Math.min(...questions.map(integrityScore))}`],
+  ['Answer-length bias validation',!defectRows.some(x=>x.type==='Correct option is the longest option'),`${defectRows.filter(x=>x.type==='Correct option is the longest option').length} questions where the correct option is the single longest option`],
+  ['Distractor-archetype reuse validation',!defectRows.some(x=>x.type.startsWith('Reused distractor archetype')),`${new Set(defectRows.filter(x=>x.type.startsWith('Reused distractor archetype')).map(x=>x.type)).size} archetype(s) reused across 3+ questions`],
   ['EXCEPT/NOT visible-stem validation',negatives.every(q=>new RegExp(`\\b${formatOf(q)==='except'?'EXCEPT':'NOT'}\\b`).test(q.question||'')),`${negatives.length} checked`],
   ['Matching-question clarity validation',matching.every(q=>q.matchingAudit?.noReasonableOverlap),`${matching.length} checked`],['Scoring tests',Boolean(score?.pass),JSON.stringify(score?.tests||[])],
   ['Timer tests',typeof window.AGA_PHASE33?.finishExam==='function','Countdown and timeout handler present'],['Autosave/resume tests',Boolean(document.getElementById('resumeExamBtn')),'Resume control present'],

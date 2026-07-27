@@ -143,6 +143,119 @@ const MATCHING_CONTENT={
  }
 };
 
+const AUTHORED_CONTENT={
+ 'Purpose compatibility':{
+  question:'What should the insurer do before using service-call recordings to infer medication adherence and prioritise outreach?',
+  options:[
+   'Assess whether inferring medication adherence and prioritising outreach is compatible with the quality-dispute purpose the recordings were collected for, and obtain a new lawful basis if it is not',
+   "Proceed because medication adherence and outreach fall within the insurer's broader customer-relationship purpose, and the recordings were already gathered under a valid customer-service consent process",
+   'Anonymise the outreach scores before use, treating removal of direct identifiers as sufficient to eliminate any purpose-limitation concern for the individualised outreach program',
+   'Notify policyholders once the outreach program begins, giving them a chance to opt out after the medication-adherence inferences have already been generated and acted upon'
+  ],answer:0,
+  rationale:'The correct response applies the purpose-compatibility test before repurposing recordings collected for a different reason. The alternatives conflate a broadly related purpose with actual compatibility, rely on an unworkable anonymisation claim for individualised outreach, or use after-the-fact notice that cannot cure a missing lawful basis.',
+  optionRationales:{0:'Correct: it applies the purpose-compatibility test before repurposing recordings collected for a different reason.',1:'Incorrect: a broadly related customer relationship does not establish that this specific new use is compatible with the original purpose.',2:'Incorrect: individualised outreach requires identifiable data, so anonymisation is not a realistic substitute for a compatibility assessment.',3:'Incorrect: after-the-fact notice does not cure the absence of a lawful basis before the new use begins.'}
+ },
+ 'Data minimisation':{
+  question:"How should the data protection officer respond to the vendor's request for full employment histories and free-text manager notes?",
+  options:[
+   "Provide the requested data and rely on the vendor's data-processing agreement to restrict its onward use, treating the existing contractual relationship as sufficient without reviewing the specific fields requested",
+   'Limit the data supplied to job family and verified skills, the fields the approved prediction actually uses, and require the vendor to justify any additional field before it is provided',
+   'Supply the additional fields but instruct the vendor to delete them once the model is trained, without first assessing whether those fields were necessary for the approved prediction',
+   "Approve the request if the vendor agrees to encrypt the additional fields in transit and at rest, treating that technical safeguard as a substitute for limiting what is collected"
+  ],answer:1,
+  rationale:'The correct response enforces data minimisation by tying the data supplied to the fields the approved use actually requires. Contract terms, a later deletion promise and encryption all fail to address whether the extra fields should be collected at all.',
+  optionRationales:{0:'Incorrect: a data-processing agreement governs how disclosed data is used, not whether collecting the extra fields is necessary.',1:'Correct: it enforces data minimisation by tying the data supplied to the fields the approved use actually requires.',2:'Incorrect: deleting unnecessary data after training does not prevent the initial over-collection or its risks.',3:'Incorrect: encryption is a security control and does not address whether the data should be collected at all.'}
+ },
+ 'Automated decisions':{
+  question:"How should the consumer rights lead classify this lending model, given officers follow its decline recommendation 98% of the time with no path to human reconsideration?",
+  options:[
+   "Accept the advisory classification because a human officer formally issues each decision, even though that officer follows the model's recommendation in almost every case",
+   'Require officers to add a brief written comment before finalising each decline, treating that documentation step as equivalent to a genuine opportunity for reconsideration',
+   'Treat the system as effectively making automated decisions and apply the associated safeguards, including a genuine route to human reconsideration',
+   "Retrain officers on the model's intended advisory role without changing the reconsideration process that a declined applicant would actually need to use"
+  ],answer:2,
+  rationale:'The correct response recognises that the near-total, unreviewable follow-rate makes this an automated decision in substance, regardless of its formal label, and applies the required safeguards. Nominal sign-off, a comment requirement and retraining all leave the missing reconsideration path unaddressed.',
+  optionRationales:{0:'Incorrect: nominal human sign-off does not establish meaningful human involvement when overrides essentially never occur.',1:'Incorrect: a comment requirement does not give applicants any actual route to contest or reconsider the outcome.',2:'Correct: the near-total, unreviewable follow-rate makes this an automated decision in substance, requiring the corresponding safeguards.',3:'Incorrect: training does not substitute for establishing a real reconsideration mechanism.'}
+ },
+ 'Sensitive data inference':{
+  question:'What is the most appropriate response to the discovery that purchase-sequence features reliably infer pregnancy and chronic-condition status?',
+  options:[
+   'Continue using the features because no health field was directly collected from the customer, treating the absence of a labelled source field as sufficient on its own',
+   "Limit internal documentation to describing the pricing model as personalised, without identifying that purchase sequences function as a health-status inference",
+   'Restrict the personalised-pricing use but keep generating the inference for internal analytics, treating the pricing restriction alone as a sufficient control',
+   'Treat the inferred output as sensitive data, assess the lawful basis for that specific inference, and remove features that reconstruct it if no basis exists'
+  ],answer:3,
+  rationale:'The correct response addresses the sensitive inference itself rather than only one downstream use. Relying on the absence of a source field, vague internal documentation, or restricting only pricing all leave an unlawfully generated sensitive inference in place.',
+  optionRationales:{0:'Incorrect: excluding a source field does not prevent the data from being sensitive once reliably inferred from other features.',1:'Incorrect: vague documentation does not provide the specific transparency a sensitive inference requires.',2:'Incorrect: stopping personalised pricing does not resolve an unlawful inference that continues to be generated and retained.',3:'Correct: it addresses the sensitive inference itself rather than only its downstream use.'}
+ },
+ 'Cross-border processing':{
+  question:'What should privacy counsel require before performance data is processed by the overseas provider?',
+  options:[
+   'Obtain full subprocessor and remote-access disclosure and confirm an appropriate cross-border transfer mechanism covers every location that will actually process or access the data',
+   'Approve the arrangement once the provider signs a generic standard data-protection clause, without confirming which specific locations will process the data',
+   "Limit the assessment to the provider's primary processing location since that is where the main contract is signed, without confirming where subprocessors or remote support staff are actually based",
+   "Require only that the provider's employees sign confidentiality agreements before accessing the data, treating that commitment as sufficient without a cross-border transfer assessment"
+  ],answer:0,
+  rationale:'The correct response addresses the actual, currently undisclosed processing locations rather than only a signed template clause. An unverified standard clause, a single-location review and confidentiality agreements all fail to establish a lawful basis for the transfers that are actually occurring.',
+  optionRationales:{0:'Correct: it addresses the actual, currently undisclosed processing locations rather than only the named contracting arrangement.',1:'Incorrect: signing a standard clause without confirming actual processing locations does not establish that every real transfer is covered.',2:'Incorrect: subprocessors and remote support mean processing is not confined to the primary location.',3:'Incorrect: confidentiality agreements do not provide a valid legal basis for cross-border data transfer.'}
+ },
+ 'Training-data rights':{
+  question:'How should IP counsel proceed given the provider will not disclose training-data categories, licences or opt-out treatment?',
+  options:[
+   "Rely on the provider's participation in a general industry code of conduct instead of verifying training-data rights directly",
+   'Treat the undisclosed provenance as an unresolved risk and require documented evidence of training-data rights before procurement proceeds',
+   'Limit due diligence to the licence terms for the output the organisation will receive, without examining the rights attached to the underlying training data itself',
+   'Accept the risk if the provider offers a broad indemnification clause, treating a financial remedy as equivalent to confirming the practice is lawful'
+  ],answer:1,
+  rationale:'The correct response requires actual evidence of training-data rights rather than relying on an unverified assurance. Reliance on a general industry code, an output-only licence review, and indemnification all leave the underlying provenance question unresolved.',
+  optionRationales:{0:'Incorrect: participation in a general code of conduct is not documented evidence of this provider\'s specific training-data rights.',1:'Correct: it requires actual evidence of training-data rights rather than relying on an unverified assurance.',2:'Incorrect: output-licence terms do not establish the lawfulness of the underlying training data.',3:'Incorrect: indemnification addresses financial exposure, not whether the underlying practice is lawful or the risk is otherwise acceptable.'}
+ },
+ 'Proxy discrimination':{
+  question:'What should employment counsel do given the excluded-attribute model still produces materially different selection rates?',
+  options:[
+   'Conclude the model is compliant because protected attributes are not used as direct inputs, without examining whether other fields function as proxies for those attributes',
+   "Address the outcome by adjusting the final selection quota to match the applicant pool's demographics, without identifying or correcting the variables driving the disparity",
+   'Investigate whether postcode, employment gaps and school history function as proxies for protected attributes, and require the model to be adjusted before continued use',
+   'Document the disparity in a report for future reference and continue using the model unchanged while the identified selection gap persists'
+  ],answer:2,
+  rationale:'The correct response investigates the mechanism producing the disparity rather than relying on the absence of direct protected fields. Relying on excluded inputs, adjusting output quotas, or simply documenting the issue all leave the proxy effect unaddressed.',
+  optionRationales:{0:'Incorrect: excluding protected attributes as direct inputs does not prevent proxy discrimination through correlated features.',1:'Incorrect: adjusting output quotas does not address the underlying proxy variables driving the disparity.',2:'Correct: it investigates the mechanism producing the disparity rather than relying on the absence of direct protected fields.',3:'Incorrect: documenting a known discriminatory effect without remediation leaves the model in continued unlawful use.'}
+ },
+ 'Consumer deception':{
+  question:"What should marketing counsel require regarding the chatbot's fee estimates?",
+  options:[
+   'Allow the current presentation because the figures are generated from real product data, treating that data accuracy as sufficient even though the language claims a guarantee',
+   "Instruct support staff to verbally clarify that fees are estimates if a customer specifically asks, while leaving the chatbot's guaranteed-quotation wording unchanged",
+   'Restrict the guaranteed-quotation language to responses given during business hours, leaving the misleading wording in place at other times',
+   'Require the chatbot to clearly label generated fee figures as estimates subject to change, rather than presenting them as guaranteed quotations'
+  ],answer:3,
+  rationale:'The correct response corrects the specific deceptive characterisation at the point where the consumer sees it. Accurate underlying data, a clarification that depends on the customer asking, and a time restriction all leave the misleading guaranteed-quotation language in place where consumers actually read it.',
+  optionRationales:{0:'Incorrect: accurate underlying data does not make it accurate to present estimates as guaranteed.',1:'Incorrect: relying on the customer to ask does not correct language that misleads by default.',2:'Incorrect: time-limiting the language does not remove the deceptive characterisation itself.',3:'Correct: it corrects the specific deceptive characterisation at the point where the consumer sees it.'}
+ },
+ 'Product safety':{
+  question:'What is the most appropriate product-safety response to this equipment behaviour?',
+  options:[
+   'Prevent the controller from initiating movement when sensor confidence is low, and provide the warning directly at the point of use rather than only in a separate digital manual',
+   "Add a warning light on the equipment housing alongside the existing digital manual, without changing the controller's ability to initiate movement at low sensor confidence",
+   'Reduce the frequency of low-confidence movement initiations through a software update without changing the underlying behaviour when it does occur',
+   "Require operators to complete manual training on reading sensor-confidence indicators before operating the equipment, relying on operator vigilance rather than a change to the controller's behaviour"
+  ],answer:0,
+  rationale:'The correct response removes the hazardous behaviour at its source and puts the warning where it is actually needed. An added warning signal, a frequency reduction, and operator training all leave the underlying unsafe movement possible.',
+  optionRationales:{0:'Correct: it removes the hazardous behaviour at its source and puts the warning where it is actually needed.',1:'Incorrect: an additional warning signal does not prevent the hazardous movement from occurring in the first place.',2:'Incorrect: reducing frequency does not eliminate the hazardous behaviour when a low-confidence event still occurs.',3:'Incorrect: training does not substitute for a control that prevents the unsafe movement itself.'}
+ },
+ 'Competition concerns':{
+  question:'What should commercial counsel do about the shared pricing service that recommends parallel price changes in a concentrated market?',
+  options:[
+   'Continue using the service because each competitor independently decides whether to accept its recommendation',
+   'Assess whether the shared algorithm and pooled competitor data create a risk of coordinated pricing, and restrict or redesign its use if that risk is material',
+   "Ask the vendor whether other subscribing competitors have raised similar concerns, and defer further review until the vendor responds",
+   'Limit review to whether the service is priced fairly for subscribing customers, without considering how the shared algorithm affects competitors\' independent pricing decisions'
+  ],answer:1,
+  rationale:'The correct response addresses the actual competition-law risk created by the shared algorithm and pooled data. Formal independence in accepting recommendations, deferring to the vendor\'s own account, and a pricing-fairness review all fail to assess the coordination risk the scenario raises.',
+  optionRationales:{0:'Incorrect: nominal independence in accepting recommendations does not eliminate a facilitated-coordination risk from a shared algorithm.',1:'Correct: it addresses the actual competition-law risk created by the shared algorithm and pooled data.',2:'Incorrect: relying on the vendor to self-report other competitors\' concerns does not assess or mitigate the underlying competition risk.',3:'Incorrect: vendor pricing fairness is unrelated to the antitrust or coordination risk raised by the scenario.'}
+ }
+};
+
 function makeQuestion(s,i){
  const domain=domainName(Number(s.competency[1])),format=FORMAT_SCHEDULE[i],technical=s.topic!=='Representative data'&&/data|model|metric|architecture|drift|RAG|edge|fine|agentic|security|inference|leakage|feature|synthetic|representative/i.test(s.topic);
  const common={
@@ -155,6 +268,7 @@ function makeQuestion(s,i){
   scenario:s.scenario,linkedScenario:format==='linked'?`P33-LINK-${Math.floor(i/2)+1}`:'',
   qualityReview:{scenarioDependent:true,twoPlausibleOptions:true,distractorPlausibility:true,answerLengthBias:'pass',lifecycleClear:true,actorClear:true,completeRationales:true}
  };
+ if(AUTHORED_CONTENT[s.topic])return{...common,...AUTHORED_CONTENT[s.topic]};
  const correct=`Pause the affected decision, have the ${s.actor.toLowerCase()} obtain risk-relevant evidence about ${s.topic.toLowerCase()}, and document proportionate approval conditions.`;
  const monitor=`Proceed within the current scope while adding monitoring, because operational evidence can confirm whether the identified concern becomes material.`;
  const transfer=`Require the vendor or technical team to accept the residual risk because they control the system component most directly.`;
@@ -225,7 +339,7 @@ const preservedPhase32Bank=window.AGA_PHASE32.bank.map(q=>({...q,
 const bank=[...preservedPhase32Bank,...addedBank];
 const TEMPLATE_QUARANTINE_STATUS='Quarantined — option-template repetition';
 const TEMPLATE_ATTEMPT_EXCLUSION='Excluded from readiness calculation — repeated answer-template defect.';
-const templateDefect=q=>addedBank.includes(q)&&q.format!=='matching'&&q.topic!=='Pilot evidence';
+const templateDefect=q=>addedBank.includes(q)&&q.format!=='matching'&&q.topic!=='Pilot evidence'&&!AUTHORED_CONTENT[q.topic];
 bank.forEach(q=>{
  if(templateDefect(q)){
   q.status=TEMPLATE_QUARANTINE_STATUS;
